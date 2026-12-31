@@ -1,0 +1,14 @@
+name: Build and attest Wallpaper Commander 0.1.0
+on:
+  push:
+    tags:
+      - 'v0.1.0'
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    uses: tinkerglass-org/tinkerglass/.github/workflows/mod-release.yml@225afd69600212cc01c75268bb93a778d896824b
+    with:
+      mod-proxy: ''
