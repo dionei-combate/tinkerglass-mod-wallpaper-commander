@@ -5,3 +5,5 @@ License: AGPL-3.0-or-later. See LICENSE. Wuffs license: LICENSE-WUFFS-MIT.txt. E
 libjpeg-turbo 3.2.2: IJG and applicable BSD-style licence terms; see LIBJPEG-LICENSE.md and LIBJPEG-README.ijg.
 
 The original About title is rasterized using Atkinson Hyperlegible Bold, licensed under the SIL Open Font License 1.1; see LICENSE-ATKINSON-OFL.txt. No font software is embedded.
+
+Noto Sans CJK SC 2.004 renamed subsets: SIL OFL 1.1, see LICENSE-NOTO-CJK-OFL.txt.

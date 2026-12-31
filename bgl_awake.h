@@ -1,52 +1,25 @@
-/* Wallpaper Commander: optional QoL 0.2.0 integration. No idle-manager hooks,
+/* Wallpaper Commander: optional QoL 0.3.0 integration. No idle-manager hooks,
  * startup jobs, register writes, power calls, or unrelated QoL settings. */
 #ifndef BGL_AWAKE_H
 #define BGL_AWAKE_H
 #include "bgl_static_transaction.c"
 #include "tg_contract.h"
-#define BGL_AWAKE_MOD "wallpaper_commander"
-#define BGL_AWAKE_VER "0.1.0"
+#include "wc_runtime_1500.h"
 #define BGL_QOL_CFG "qol.conf"
 #define BGL_AWAKE_KEY "stay_awake="
-static int awake_index_ok(const char *s){
-    unsigned flat=0,core=0,sdk=0,own=0,qol=0;
-    for(const char *p=s;*p;){
-        const char *e=strchr(p,'\n');size_t n=e?(size_t)(e-p):strlen(p);
-#define LINE(x) (n==sizeof(x)-1&&!memcmp(p,(x),sizeof(x)-1))
-#define PREFIX(x) (n>=sizeof(x)-1&&!memcmp(p,(x),sizeof(x)-1))
-        if(LINE("tinkerglass-flat 1"))flat++;
-        if(PREFIX("version ")){if(!LINE("version 0.5.0-dev-225afd69")&&!LINE("version v0.5.0-dev-225afd69"))return 0;core++;}
-        if(PREFIX("sdk ")){if(!LINE("sdk 1.10.0"))return 0;sdk++;}
-        if(PREFIX("mod " BGL_AWAKE_MOD " ")){if(!LINE("mod " BGL_AWAKE_MOD " " BGL_AWAKE_VER " mod"))return 0;own++;}
-        if(PREFIX("mod qol ")){if(!LINE("mod qol 0.2.0 mod"))return 0;qol++;}
-#undef PREFIX
-#undef LINE
-        p=e?e+1:p+n;
-    }
-    return flat==1&&core==1&&sdk==1&&own==1&&qol==1;
-}
 static int awake_schema_ok(void){
     tgc_cfg_field f;
     return tgc_cfg_field_get("qol","stay_awake",&f)==1&&!strcmp(f.type,"bool")&&f.live&&!strcmp(f.def,"0");
 }
 static int awake_gate(void){
-    const char *by=getenv("TG_LAUNCHED_BY"),*id=getenv("TG_MOD_ID"),*data=getenv("TG_DATA_DIR");
-    if(!by||strcmp(by,"menu")||!id||strcmp(id,BGL_AWAKE_MOD)||!data)return -1;
-    char curr[TGC_PATH_MAX],expected[TGC_PATH_MAX],path[TGC_PATH_MAX],cfg[TGC_PATH_MAX];
-    tgc_join(curr,sizeof curr,TG_PATH_DATA_ROOT,"current");
-    tgc_join(expected,sizeof expected,TG_PATH_DATA,BGL_AWAKE_MOD);
-    if(strcmp(curr,tgc_current_dir())||strcmp(data,expected))return -1;
-    tgc_join(path,sizeof path,curr,"flat.index");
-    int fd=open(path,O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC);if(fd<0)return -1;
-    struct stat a,b;char *s=NULL;int ok=0;
-    if(!fstat(fd,&a)&&S_ISREG(a.st_mode)&&a.st_size>0&&a.st_size<=65535){
-        size_t n=(size_t)a.st_size;s=calloc(n+1,1);
-        if(s&&!bgl_all_read(fd,s,n)&&!fstat(fd,&b)&&bgl_same_revision(&a,&b)&&!memchr(s,0,n))ok=awake_index_ok(s);
-    }
-    free(s);close(fd);
-    if(!ok||!awake_schema_ok())return -1;
+    char expected[TGC_PATH_MAX],cfg[TGC_PATH_MAX];
+    int dir=wc_open_verified_index("qol",BGL_QOL_VERSION,expected);
+    if(dir<0)return -1;
+    if(!awake_schema_ok()||!wc_current_matches(dir)){close(dir);return -1;}
     tgc_path(cfg,sizeof cfg,TG_PATH_CONFIG);
-    return open(cfg,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
+    int fd=wc_open_owned_dir(cfg);
+    if(fd>=0&&!wc_current_matches(dir)){close(fd);fd=-1;}
+    close(dir);return fd;
 }
 struct awake_snapshot {char raw[BGL_MAX_CFG];size_t len;int exists,state,stored;struct stat st;};
 static int awake_snapshot(int cfg,struct awake_snapshot *s){

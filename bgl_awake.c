@@ -1,4 +1,4 @@
-/* Manual submenu control; uses optional existing QoL 0.2.0 only. */
+/* Manual submenu control; uses optional existing QoL 0.3.0 only. */
 #define _GNU_SOURCE 1
 #include "tg_ui.h"
 #include "wc_i18n.h"

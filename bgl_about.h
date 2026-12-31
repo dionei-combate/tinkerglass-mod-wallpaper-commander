@@ -76,22 +76,23 @@ static void about_sky(tg_ui*ui){
  }
 }
 static void about_idle(tg_ui*ui){
+ char country[80];snprintf(country,sizeof country,"COMBATE FPV | %s",wc_tr("about.country"));
  about_sky(ui);
  about_line(ui,TG_FONT_TITLE,250,"Wallpaper Commander",ABOUT_GOLD);
  about_line(ui,TG_FONT_TITLE,700,"Dionei Santos de Oliveira",ABOUT_GOLD);
  about_line(ui,TG_FONT_STRONG,756,wc_tr("about.creator"),ABOUT_WHITE);
- about_line(ui,TG_FONT_BODY,800,(wc_current_locale()==0?"COMBATE FPV | Brazil":"COMBATE FPV | Brasil"),ABOUT_GOLD);
+ about_line(ui,TG_FONT_BODY,800,country,ABOUT_GOLD);
  about_line(ui,TG_FONT_SMALL,846,"youtube.com/@combatefpv",ABOUT_WHITE);
  about_line(ui,TG_FONT_SMALL,880,"instagram.com/combatefpv",ABOUT_WHITE);
  about_line(ui,TG_FONT_STRONG,960,wc_tr("about.read"),ABOUT_GOLD);
 }
 /* Two legible static pages; no timed loop, OK swaps page, BACK exits. */
 static void about_draw_page(tg_ui*ui,int details){
- char version_text[128],version_text2[128];snprintf(version_text,sizeof version_text,"%s %s | Core 225afd69 | SDK 1.10.0",wc_tr("about.version"),BGL_CURRENT_VER);snprintf(version_text2,sizeof version_text2,"%s %s | DJI Goggles N3",wc_tr("about.version"),BGL_CURRENT_VER);about_sky(ui);about_line(ui,TG_FONT_TITLE,100,"Wallpaper Commander",ABOUT_GOLD);
+ char version_text[128],version_text2[128],country[80],credit[128];snprintf(country,sizeof country,"COMBATE FPV | %s",wc_tr("about.country"));snprintf(credit,sizeof credit,"Dionei Santos de Oliveira | %s",country);snprintf(version_text,sizeof version_text,"%s %s | Core 225afd69 | SDK 1.10.0",wc_tr("about.version"),BGL_CURRENT_VER);snprintf(version_text2,sizeof version_text2,"%s %s | DJI Goggles N3",wc_tr("about.version"),BGL_CURRENT_VER);about_sky(ui);about_line(ui,TG_FONT_TITLE,100,"Wallpaper Commander",ABOUT_GOLD);
  if(!details){
   about_line(ui,TG_FONT_TITLE,174,"Dionei Santos de Oliveira",ABOUT_GOLD);
   about_line(ui,TG_FONT_STRONG,238,wc_tr("about.creator"),ABOUT_WHITE);
-  about_line(ui,TG_FONT_STRONG,280,(wc_current_locale()==0?"COMBATE FPV | Brazil":"COMBATE FPV | Brasil"),ABOUT_GOLD);
+  about_line(ui,TG_FONT_STRONG,280,country,ABOUT_GOLD);
   about_line(ui,TG_FONT_TITLE,344,wc_tr("about.legal"),ABOUT_RED);
   about_line(ui,TG_FONT_STRONG,418,wc_tr("about.independent"),ABOUT_RED);
   about_line(ui,TG_FONT_STRONG,474,wc_tr("about.dji"),ABOUT_RED);
@@ -101,7 +102,7 @@ static void about_draw_page(tg_ui*ui,int details){
   about_line(ui,TG_FONT_STRONG,710,wc_tr("about.community"),ABOUT_WHITE);
   about_line(ui,TG_FONT_STRONG,758,wc_tr("about.license"),ABOUT_WHITE);
   about_line(ui,TG_FONT_BODY,815,version_text,ABOUT_WHITE);
-  about_line(ui,TG_FONT_BODY,855,"DJI Goggles N3 01.00.0900",ABOUT_WHITE);
+  about_line(ui,TG_FONT_BODY,855,"DJI Goggles N3 01.00.1500",ABOUT_WHITE);
   about_line(ui,TG_FONT_STRONG,960,wc_tr("about.gallery_action"),ABOUT_GOLD);
  }else{
   about_line(ui,TG_FONT_STRONG,178,wc_tr("about.manager"),ABOUT_WHITE);
@@ -115,7 +116,7 @@ static void about_draw_page(tg_ui*ui,int details){
   about_line(ui,TG_FONT_BODY,572,wc_tr("about.sleep"),ABOUT_WHITE);
   about_line(ui,TG_FONT_STRONG,640,wc_tr("about.sd_required"),ABOUT_GOLD);
   about_line(ui,TG_FONT_STRONG,695,wc_tr("about.preserved"),ABOUT_WHITE);
-  about_line(ui,TG_FONT_BODY,785,(wc_current_locale()==0?"Dionei Santos de Oliveira | COMBATE FPV | Brazil":"Dionei Santos de Oliveira | COMBATE FPV | Brasil"),ABOUT_GOLD);
+  about_line(ui,TG_FONT_BODY,785,credit,ABOUT_GOLD);
   about_line(ui,TG_FONT_BODY,835,version_text2,ABOUT_WHITE);
   about_line(ui,TG_FONT_STRONG,960,wc_tr("about.detail"),ABOUT_GOLD);
  }

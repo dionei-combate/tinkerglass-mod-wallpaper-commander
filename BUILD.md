@@ -4,12 +4,12 @@ Use a checkout of https://github.com/tinkerglass-org/tinkerglass at the exact co
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm tg dev check --json --strict --target=n3 --firmware=01.00.0900 --dir=/path/to/mod
+pnpm tg dev check --json --strict --target=n3 --firmware=01.00.1500 --dir=/path/to/mod
 pnpm tg dev pack --platform zv300 --dir=/path/to/mod
-pnpm tg dev check --json --strict --target=n3 --firmware=01.00.0900 --release=out/tinkerglass-mod-zv300.zip
+pnpm tg dev check --json --strict --target=n3 --firmware=01.00.1500 --release=out/tinkerglass-mod-zv300.zip
 ```
 
-No device is needed for any build step. The mod sources, manifest, generated TGF atlases and original title mask are in this repository. The build-only reusable workflow is pinned to the same commit; it has read-only permissions and no release publication/announcement. It has not yet run on GitHub Actions. ZIP container metadata can vary; compare per-file SHA-256 and size in release.json. Do not treat a successful checker as catalogue approval, electrical safety certification or universal compatibility.
+No device is needed for any build step. The mod sources, manifest, generated TGF atlases and original title mask are in this repository. The reusable release workflow is pinned to the same commit. The creator has confirmed supervised physical bench validation and authorized the 0.2.1 release. Publish through the pinned release workflow; the private QA artifact remains preserved. ZIP container metadata can vary; compare per-file SHA-256 and size in release.json. Do not treat a successful checker as catalogue approval, electrical safety certification or universal compatibility.
 
 To verify generated assets without a device:
 
@@ -19,4 +19,7 @@ python validate-i18n.py
 python tools/generate-assets.py
 ```
 
-`--write` regenerates the corresponding outputs after a deliberate change; first review all four language variants, source literals, UTF-8/glyph coverage, width, placeholders, fallback and menu layout. The title mask is original typography, not a movie logo or screenshot. JPEG configuration headers are committed and use scalar/no-SIMD, no arithmetic coding, libjpeg ABI 62; the SDK builds only the manifest-selected sources.
+`--write` regenerates the corresponding outputs after a deliberate change; first review all six language variants, source literals, UTF-8/glyph coverage, width, placeholders, fallback and menu layout. The title mask is original typography, not a movie logo or screenshot. JPEG configuration headers are committed and use scalar/no-SIMD, no arithmetic coding, libjpeg ABI 62; the SDK builds only the manifest-selected sources.
+
+
+For the host-only checks, see [tests/README.md](tests/README.md). The original 121 glyph entries and bitmaps per font are preserved verbatim; bounded role-specific Noto CJK SC and Latin additions cover the six-language catalogue. The atlas generator may render different raster pixels on hosts with a different font rasterizer; do not replace the preserved atlases merely to match a new host.

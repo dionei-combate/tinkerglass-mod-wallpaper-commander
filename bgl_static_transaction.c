@@ -1,4 +1,4 @@
-/* Wallpaper Commander: bounded, no-overwrite transaction for Background 4.7.0.
+/* Wallpaper Commander: bounded, no-overwrite transaction for Background 4.8.0.
  * First native test only a pinned demo JPEG; no hooks, firmware writes, or
  * deletion of existing personal wallpaper. Uses the original config lock.
  * Caller must verify exact core, schema, manual entry and user confirmation. */
@@ -218,7 +218,7 @@ rollback:
 end:
     close(lock);return rc;
 }
-/* Restore the DJI original through the same setting as Background 4.7.0.
+/* Restore the DJI original through the same setting as Background 4.8.0.
  * Do not delete any custom files, ours or otherwise. */
 static __attribute__((unused)) int bgl_restore_dji_tx(int cfg){
     int lock=bgl_lock_cfg(cfg);if(lock<0)return BGL_BUSY;

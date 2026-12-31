@@ -15,14 +15,15 @@
 #define WC_MOD_ID "wallpaper_commander"
 #define WC_LANG_FILE "wc-language-v1"
 #define WC_LANG_LOCK ".wc-language.lock"
-static const char *const wc_codes[]={"en-US","pt-BR","es","fr"};
-struct wc_phrase { const char *key; const char *v[4]; };
+enum { WC_LANG_COUNT=6 };
+static const char *const wc_codes[WC_LANG_COUNT]={"en-US","pt-BR","es","fr","de-DE","zh-CN"};
+struct wc_phrase { const char *key; const char *v[WC_LANG_COUNT]; };
 #include "wc_i18n_catalog.h"
 struct wc_snapshot {int exists,locale;struct stat st;};
 enum wc_result {WC_OK=0,WC_INVALID=-1,WC_DIR=-2,WC_LOCK=-3,WC_CONFLICT=-4,WC_WRITE=-5,WC_VERIFY=-6};
 extern int wc_locale,wc_initial_valid,wc_initial_error;
 extern struct wc_snapshot wc_initial;
-static int wc_code_index(const char *s){for(int i=0;i<4;i++)if(!strcmp(s,wc_codes[i]))return i;return -1;}
+static int wc_code_index(const char *s){for(int i=0;i<WC_LANG_COUNT;i++)if(!strcmp(s,wc_codes[i]))return i;return -1;}
 static int wc_same(const struct stat*a,const struct stat*b){
  return a->st_dev==b->st_dev&&a->st_ino==b->st_ino&&a->st_mode==b->st_mode&&a->st_size==b->st_size&&
  a->st_nlink==b->st_nlink&&a->st_mtim.tv_sec==b->st_mtim.tv_sec&&a->st_mtim.tv_nsec==b->st_mtim.tv_nsec&&
@@ -31,10 +32,9 @@ static int wc_same(const struct stat*a,const struct stat*b){
 static int wc_pref_dir(void){
  const char *d=getenv("TG_DATA_DIR"),*id=getenv("TG_MOD_ID"),*by=getenv("TG_LAUNCHED_BY");
  if(!d||!id||strcmp(id,WC_MOD_ID)||!by||strcmp(by,"menu"))return -1;
- char expected[TGC_PATH_MAX],curr[TGC_PATH_MAX],canon[TGC_PATH_MAX];
+ char expected[TGC_PATH_MAX],canon[TGC_PATH_MAX];
  tgc_join(expected,sizeof expected,TG_PATH_DATA,WC_MOD_ID);
- tgc_join(curr,sizeof curr,TG_PATH_DATA_ROOT,"current");
- if(strcmp(d,expected)||strcmp(curr,tgc_current_dir()))return -1;
+ if(strcmp(d,expected)||strcmp(TG_PATH_CURRENT,tgc_current_dir()))return -1;
  /* Require literal canonical path, so parent directory symlinks cannot redirect writes. */
  char *resolved=realpath(expected,NULL);
  if(!resolved)return -1;
@@ -91,7 +91,7 @@ static int wc_install_new(int dir,const char *tmp){
  return unlinkat(dir,tmp,0);
 }
 static __attribute__((unused)) int wc_write_pref(int idx){
- if(idx<0||idx>=4)return WC_INVALID;
+ if(idx<0||idx>=WC_LANG_COUNT)return WC_INVALID;
  (void)wc_current_locale();if(!wc_initial_valid)return wc_initial_error;
  int dir=wc_pref_dir();if(dir<0)return WC_DIR;
  int lock=openat(dir,WC_LANG_LOCK,O_RDONLY|O_CREAT|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC,0600);

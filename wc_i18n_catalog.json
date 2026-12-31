@@ -5,692 +5,946 @@
     "en-US",
     "pt-BR",
     "es",
-    "fr"
+    "fr",
+    "de-DE",
+    "zh-CN"
   ],
   "strings": {
     "language": {
       "en-US": "Language",
       "pt-BR": "Idioma",
       "es": "Idioma",
-      "fr": "Langue"
+      "fr": "Langue",
+      "de-DE": "Sprache",
+      "zh-CN": "语言"
     },
     "language.en": {
       "en-US": "English (United States)",
       "pt-BR": "English (United States)",
       "es": "English (United States)",
-      "fr": "English (United States)"
+      "fr": "English (United States)",
+      "de-DE": "English (United States)",
+      "zh-CN": "English (United States)"
     },
     "language.pt": {
       "en-US": "Português do Brasil",
       "pt-BR": "Português do Brasil",
       "es": "Português do Brasil",
-      "fr": "Português do Brasil"
+      "fr": "Português do Brasil",
+      "de-DE": "Português do Brasil",
+      "zh-CN": "Português do Brasil"
     },
     "language.es": {
       "en-US": "Español",
       "pt-BR": "Español",
       "es": "Español",
-      "fr": "Español"
+      "fr": "Español",
+      "de-DE": "Español",
+      "zh-CN": "Español"
     },
     "language.fr": {
       "en-US": "Français",
       "pt-BR": "Français",
       "es": "Français",
-      "fr": "Français"
+      "fr": "Français",
+      "de-DE": "Français",
+      "zh-CN": "Français"
     },
     "language.saved": {
       "en-US": "Language saved.",
       "pt-BR": "Idioma salvo.",
       "es": "Idioma guardado.",
-      "fr": "Langue enregistrée."
+      "fr": "Langue enregistrée.",
+      "de-DE": "Sprache gespeichert.",
+      "zh-CN": "语言已保存。"
     },
     "language.error": {
       "en-US": "Language not saved.",
       "pt-BR": "Idioma não salvo.",
       "es": "Idioma no guardado.",
-      "fr": "Langue non enregistrée."
+      "fr": "Langue non enregistrée.",
+      "de-DE": "Sprache nicht gespeichert.",
+      "zh-CN": "语言未保存。"
     },
     "menu.gallery": {
       "en-US": "Gallery",
       "pt-BR": "Galeria",
       "es": "Galería",
-      "fr": "Galerie"
+      "fr": "Galerie",
+      "de-DE": "Galerie",
+      "zh-CN": "图库"
     },
     "menu.restore": {
       "en-US": "Restore DJI wallpaper",
       "pt-BR": "Restaurar fundo DJI",
       "es": "Restaurar fondo DJI",
-      "fr": "Restaurer le fond DJI"
+      "fr": "Restaurer le fond DJI",
+      "de-DE": "DJI-Hintergrund wiederherstellen",
+      "zh-CN": "恢复 DJI 壁纸"
     },
     "menu.awake": {
       "en-US": "Keep screen awake",
       "pt-BR": "Manter tela ativa",
       "es": "Mantener pantalla activa",
-      "fr": "Garder l’écran actif"
+      "fr": "Garder l’écran actif",
+      "de-DE": "Bildschirm aktiv halten",
+      "zh-CN": "屏幕常亮"
     },
     "menu.about": {
       "en-US": "About",
       "pt-BR": "Sobre",
       "es": "Acerca de",
-      "fr": "À propos"
+      "fr": "À propos",
+      "de-DE": "Über die App",
+      "zh-CN": "关于"
     },
     "gallery.select": {
       "en-US": "Choose your wallpaper",
       "pt-BR": "Escolha seu fundo",
       "es": "Elige tu fondo",
-      "fr": "Choisissez votre fond"
+      "fr": "Choisissez votre fond",
+      "de-DE": "Hintergrund wählen",
+      "zh-CN": "选择壁纸"
     },
     "gallery.sd.absent": {
       "en-US": "Insert a microSD card to use Wallpaper Commander.",
       "pt-BR": "Insira um cartão microSD para usar o Wallpaper Commander.",
       "es": "Inserta una tarjeta microSD para usar Wallpaper Commander.",
-      "fr": "Insérez une carte microSD pour utiliser Wallpaper Commander."
+      "fr": "Insérez une carte microSD pour utiliser Wallpaper Commander.",
+      "de-DE": "microSD-Karte einsetzen.",
+      "zh-CN": "请插入 microSD 卡。"
     },
     "gallery.sd.unavailable": {
       "en-US": "Card unavailable. Reconnect or wait.",
       "pt-BR": "Cartão indisponível. Reconecte ou aguarde.",
       "es": "Tarjeta no disponible. Reconecta o espera.",
-      "fr": "Carte indisponible. Reconnectez ou attendez."
+      "fr": "Carte indisponible. Reconnectez ou attendez.",
+      "de-DE": "Karte nicht verfügbar. Erneut verbinden oder warten.",
+      "zh-CN": "存储卡不可用。请重新连接或稍候。"
     },
     "gallery.empty": {
       "en-US": "No images found",
       "pt-BR": "Nenhuma imagem encontrada",
       "es": "No se encontraron imágenes",
-      "fr": "Aucune image trouvée"
+      "fr": "Aucune image trouvée",
+      "de-DE": "Keine Bilder gefunden",
+      "zh-CN": "未找到图片"
     },
     "gallery.sd.unknown": {
       "en-US": "SD card not recognized",
       "pt-BR": "Cartão não reconhecido",
       "es": "Tarjeta no reconocida",
-      "fr": "Carte non reconnue"
+      "fr": "Carte non reconnue",
+      "de-DE": "SD-Karte nicht erkannt",
+      "zh-CN": "无法识别 SD 卡"
     },
     "gallery.photos": {
       "en-US": "Photos: JPG, PNG, WebP and BMP.",
       "pt-BR": "Fotos: JPG, PNG, WebP e BMP.",
       "es": "Fotos: JPG, PNG, WebP y BMP.",
-      "fr": "Photos : JPG, PNG, WebP et BMP."
+      "fr": "Photos : JPG, PNG, WebP et BMP.",
+      "de-DE": "Fotos: JPG, PNG, WebP und BMP.",
+      "zh-CN": "照片：JPG、PNG、WebP 和 BMP。"
     },
     "gallery.loading": {
       "en-US": "Loading...",
       "pt-BR": "Carregando...",
       "es": "Cargando...",
-      "fr": "Chargement..."
+      "fr": "Chargement...",
+      "de-DE": "Lädt…",
+      "zh-CN": "正在加载…"
     },
     "gallery.loading_image": {
       "en-US": "Loading image...",
       "pt-BR": "Carregando imagem...",
       "es": "Cargando imagen...",
-      "fr": "Chargement de l’image..."
+      "fr": "Chargement de l’image...",
+      "de-DE": "Bild wird geladen…",
+      "zh-CN": "正在加载图片…"
     },
     "gallery.type.photo": {
       "en-US": "PHOTO",
       "pt-BR": "FOTO",
       "es": "FOTO",
-      "fr": "PHOTO"
+      "fr": "PHOTO",
+      "de-DE": "FOTO",
+      "zh-CN": "照片"
     },
     "gallery.err.timeout": {
       "en-US": "Timed out",
       "pt-BR": "Tempo esgotado",
       "es": "Tiempo agotado",
-      "fr": "Délai dépassé"
+      "fr": "Délai dépassé",
+      "de-DE": "Zeitüberschreitung",
+      "zh-CN": "操作超时"
     },
     "gallery.err.metadata": {
       "en-US": "Unsupported metadata",
       "pt-BR": "Metadados não suportados",
       "es": "Metadatos no compatibles",
-      "fr": "Métadonnées non prises en charge"
+      "fr": "Métadonnées non prises en charge",
+      "de-DE": "Metadaten nicht unterstützt",
+      "zh-CN": "不支持的元数据"
     },
     "gallery.err.file": {
       "en-US": "Invalid file",
       "pt-BR": "Arquivo inválido",
       "es": "Archivo no válido",
-      "fr": "Fichier non valide"
+      "fr": "Fichier non valide",
+      "de-DE": "Ungültige Datei",
+      "zh-CN": "无效文件"
     },
     "action.back": {
       "en-US": "BACK menu",
       "pt-BR": "VOLTAR menu",
       "es": "ATRÁS menú",
-      "fr": "RETOUR menu"
+      "fr": "RETOUR menu",
+      "de-DE": "ZURÜCK Menü",
+      "zh-CN": "返回 菜单"
     },
     "action.confirm": {
       "en-US": "OK confirm | BACK cancel",
       "pt-BR": "OK confirmar | VOLTAR cancelar",
       "es": "OK confirmar | ATRÁS cancelar",
-      "fr": "OK confirmer | RETOUR annuler"
+      "fr": "OK confirmer | RETOUR annuler",
+      "de-DE": "OK bestätigen | ZURÜCK abbrechen",
+      "zh-CN": "确认键 确认 | 返回键 取消"
     },
     "action.open": {
       "en-US": "OK open | BACK menu",
       "pt-BR": "OK abrir | VOLTAR menu",
       "es": "OK abrir | ATRÁS menú",
-      "fr": "OK ouvrir | RETOUR menu"
+      "fr": "OK ouvrir | RETOUR menu",
+      "de-DE": "OK öffnen | ZURÜCK Menü",
+      "zh-CN": "确认键 打开 | 返回键 菜单"
     },
     "action.gallery": {
       "en-US": "BACK gallery",
       "pt-BR": "VOLTAR galeria",
       "es": "ATRÁS galería",
-      "fr": "RETOUR galerie"
+      "fr": "RETOUR galerie",
+      "de-DE": "ZURÜCK Galerie",
+      "zh-CN": "返回 图库"
     },
     "action.apply": {
       "en-US": "OK apply wallpaper | BACK gallery",
       "pt-BR": "OK aplicar fundo | VOLTAR galeria",
       "es": "OK aplicar fondo | ATRÁS galería",
-      "fr": "OK appliquer | RETOUR galerie"
+      "fr": "OK appliquer | RETOUR galerie",
+      "de-DE": "OK anwenden | ZURÜCK Galerie",
+      "zh-CN": "确认键 应用壁纸 | 返回键 图库"
     },
     "action.restore": {
       "en-US": "OK restore | BACK cancel",
       "pt-BR": "OK restaurar | VOLTAR cancelar",
       "es": "OK restaurar | ATRÁS cancelar",
-      "fr": "OK restaurer | RETOUR annuler"
+      "fr": "OK restaurer | RETOUR annuler",
+      "de-DE": "OK wiederherstellen | ZURÜCK abbrechen",
+      "zh-CN": "确认键 恢复 | 返回键 取消"
     },
     "action.bench": {
       "en-US": "Confirm on the bench, not in flight.",
       "pt-BR": "Confirme em bancada, sem voo.",
       "es": "Confirma en banco, sin volar.",
-      "fr": "Confirmez sur établi, hors vol."
+      "fr": "Confirmez sur établi, hors vol.",
+      "de-DE": "Nur am Prüfplatz bestätigen, nicht im Flug.",
+      "zh-CN": "仅在台架测试时确认，请勿在飞行中操作。"
     },
     "status.applied": {
       "en-US": "Wallpaper changed. Go back to check.",
       "pt-BR": "Fundo alterado. Volte para conferir.",
       "es": "Fondo cambiado. Vuelve para comprobarlo.",
-      "fr": "Fond modifié. Revenez pour vérifier."
+      "fr": "Fond modifié. Revenez pour vérifier.",
+      "de-DE": "Hintergrund geändert. Zurück zum Prüfen.",
+      "zh-CN": "壁纸已更换。返回查看。"
     },
     "status.busy": {
       "en-US": "Busy. Try again.",
       "pt-BR": "Ocupado. Tente novamente.",
       "es": "Ocupado. Inténtalo de nuevo.",
-      "fr": "Occupé. Réessayez."
+      "fr": "Occupé. Réessayez.",
+      "de-DE": "Belegt. Erneut versuchen.",
+      "zh-CN": "忙碌中，请重试。"
     },
     "status.custom": {
       "en-US": "Other custom wallpaper was preserved.",
       "pt-BR": "Outro fundo personalizado foi preservado.",
       "es": "Se conservó otro fondo personalizado.",
-      "fr": "L’autre fond personnalisé a été conservé."
+      "fr": "L’autre fond personnalisé a été conservé.",
+      "de-DE": "Anderer eigener Hintergrund bleibt erhalten.",
+      "zh-CN": "其他自定义壁纸已保留。"
     },
     "status.unsupported": {
       "en-US": "Incompatible. Nothing changed.",
       "pt-BR": "Incompatível. Nenhuma alteração.",
       "es": "Incompatible. Sin cambios.",
-      "fr": "Incompatible. Aucun changement."
+      "fr": "Incompatible. Aucun changement.",
+      "de-DE": "Nicht kompatibel. Nichts geändert.",
+      "zh-CN": "不兼容，未进行任何更改。"
     },
     "status.conflict": {
       "en-US": "Settings changed. Try again.",
       "pt-BR": "A configuração mudou. Tente novamente.",
       "es": "La configuración cambió. Inténtalo de nuevo.",
-      "fr": "La configuration a changé. Réessayez."
+      "fr": "La configuration a changé. Réessayez.",
+      "de-DE": "Einstellungen geändert. Erneut versuchen.",
+      "zh-CN": "设置已变化，请重试。"
     },
     "status.uncertain": {
       "en-US": "Uncertain result. Restore DJI wallpaper.",
       "pt-BR": "Resultado incerto. Restaure o fundo DJI.",
       "es": "Resultado incierto. Restaura el fondo DJI.",
-      "fr": "Résultat incertain. Restaurez le fond DJI."
+      "fr": "Résultat incertain. Restaurez le fond DJI.",
+      "de-DE": "Ergebnis unklar. DJI-Hintergrund wiederherstellen.",
+      "zh-CN": "结果不确定，请恢复 DJI 壁纸。"
     },
     "status.failed": {
       "en-US": "Could not change wallpaper.",
       "pt-BR": "Não foi possível alterar o fundo.",
       "es": "No se pudo cambiar el fondo.",
-      "fr": "Impossible de changer le fond."
+      "fr": "Impossible de changer le fond.",
+      "de-DE": "Hintergrund konnte nicht geändert werden.",
+      "zh-CN": "无法更换壁纸。"
     },
     "awake.on": {
       "en-US": "ON",
       "pt-BR": "LIGADA",
       "es": "ACTIVA",
-      "fr": "ACTIF"
+      "fr": "ACTIF",
+      "de-DE": "EIN",
+      "zh-CN": "开启"
     },
     "awake.off": {
       "en-US": "OFF",
       "pt-BR": "DESLIGADA",
       "es": "INACTIVA",
-      "fr": "INACTIF"
+      "fr": "INACTIF",
+      "de-DE": "AUS",
+      "zh-CN": "关闭"
     },
     "awake.unavailable": {
       "en-US": "Unavailable",
       "pt-BR": "Indisponível",
       "es": "No disponible",
-      "fr": "Indisponible"
+      "fr": "Indisponible",
+      "de-DE": "Nicht verfügbar",
+      "zh-CN": "不可用"
     },
     "restore.original": {
       "en-US": "Return to the original wallpaper",
       "pt-BR": "Voltar ao fundo original",
       "es": "Volver al fondo original",
-      "fr": "Revenir au fond d’origine"
+      "fr": "Revenir au fond d’origine",
+      "de-DE": "Originalhintergrund wiederherstellen",
+      "zh-CN": "恢复原始壁纸"
     },
     "restore.preserve": {
       "en-US": "Your images will be preserved.",
       "pt-BR": "Suas imagens serão preservadas.",
       "es": "Se conservarán tus imágenes.",
-      "fr": "Vos images seront conservées."
+      "fr": "Vos images seront conservées.",
+      "de-DE": "Ihre Bilder bleiben erhalten.",
+      "zh-CN": "您的图片将被保留。"
     },
     "about.photos": {
       "en-US": "Photos and thumbnails.",
       "pt-BR": "Fotos e miniaturas.",
       "es": "Fotos y miniaturas.",
-      "fr": "Photos et miniatures."
+      "fr": "Photos et miniatures.",
+      "de-DE": "Fotos und Miniaturansichten.",
+      "zh-CN": "照片和缩略图。"
     },
     "about.static": {
       "en-US": "Apply a static wallpaper.",
       "pt-BR": "Aplique um fundo estático.",
       "es": "Aplica un fondo estático.",
-      "fr": "Appliquez un fond fixe."
+      "fr": "Appliquez un fond fixe.",
+      "de-DE": "Statischen Hintergrund anwenden.",
+      "zh-CN": "应用静态壁纸。"
     },
     "about.legal": {
       "en-US": "LEGAL NOTICE",
       "pt-BR": "AVISO LEGAL",
       "es": "AVISO LEGAL",
-      "fr": "MENTIONS LÉGALES"
+      "fr": "MENTIONS LÉGALES",
+      "de-DE": "RECHTLICHER HINWEIS",
+      "zh-CN": "法律声明"
     },
     "about.independent": {
       "en-US": "Free and independent software, no warranty.",
       "pt-BR": "Software livre e independente, sem garantia.",
       "es": "Software libre e independiente, sin garantía.",
-      "fr": "Logiciel libre et indépendant, sans garantie."
+      "fr": "Logiciel libre et indépendant, sans garantie.",
+      "de-DE": "Freie, unabhängige Software ohne Gewähr.",
+      "zh-CN": "自由、独立的软件，不提供担保。"
     },
     "about.dji": {
       "en-US": "Not affiliated with, authorized or endorsed by DJI.",
       "pt-BR": "Sem afiliação, autorização ou endosso da DJI.",
       "es": "Sin afiliación, autorización ni respaldo de DJI.",
-      "fr": "Sans affiliation, autorisation ni approbation de DJI."
+      "fr": "Sans affiliation, autorisation ni approbation de DJI.",
+      "de-DE": "Nicht mit DJI verbunden, autorisiert oder unterstützt.",
+      "zh-CN": "与 DJI 无关联，未经 DJI 授权或认可。"
     },
     "about.risk": {
       "en-US": "Install and use at your own risk,",
       "pt-BR": "Instalação e uso por sua conta e risco,",
       "es": "Instala y usa bajo tu responsabilidad,",
-      "fr": "Installation et utilisation à vos risques,"
+      "fr": "Installation et utilisation à vos risques,",
+      "de-DE": "Installation und Nutzung auf eigenes Risiko,",
+      "zh-CN": "安装和使用风险由用户自行承担，"
     },
     "about.law": {
       "en-US": "within the limits of the law.",
       "pt-BR": "nos limites da lei.",
       "es": "dentro de los límites legales.",
-      "fr": "dans les limites de la loi."
+      "fr": "dans les limites de la loi.",
+      "de-DE": "im Rahmen der gesetzlichen Vorschriften.",
+      "zh-CN": "但须遵守法律规定。"
     },
     "about.community": {
       "en-US": "Made for the Tinkerglass community.",
       "pt-BR": "Desenvolvido para a comunidade Tinkerglass.",
       "es": "Desarrollado para la comunidad Tinkerglass.",
-      "fr": "Créé pour la communauté Tinkerglass."
+      "fr": "Créé pour la communauté Tinkerglass.",
+      "de-DE": "Für die Tinkerglass-Community entwickelt.",
+      "zh-CN": "为 Tinkerglass 社区开发。"
     },
     "about.license": {
       "en-US": "License: AGPL-3.0-or-later",
       "pt-BR": "Licença: AGPL-3.0-or-later",
       "es": "Licencia: AGPL-3.0-or-later",
-      "fr": "Licence : AGPL-3.0-or-later"
+      "fr": "Licence : AGPL-3.0-or-later",
+      "de-DE": "Lizenz: AGPL-3.0-or-later",
+      "zh-CN": "许可证：AGPL-3.0-or-later"
     },
     "about.version": {
       "en-US": "Version",
       "pt-BR": "Versão",
       "es": "Versión",
-      "fr": "Version"
+      "fr": "Version",
+      "de-DE": "Version",
+      "zh-CN": "版本"
     },
     "about.creator": {
       "en-US": "Project Creator & Technical Product Lead",
       "pt-BR": "Criador do projeto e líder técnico",
       "es": "Creador del proyecto y líder técnico",
-      "fr": "Créateur du projet et responsable technique"
+      "fr": "Créateur du projet et responsable technique",
+      "de-DE": "Projektinitiator & technischer Produktleiter",
+      "zh-CN": "项目创建者与技术产品负责人"
     },
     "about.features": {
       "en-US": "GALLERY AND CONTROL",
       "pt-BR": "GALERIA E CONTROLE",
       "es": "GALERÍA Y CONTROL",
-      "fr": "GALERIE ET CONTRÔLE"
+      "fr": "GALERIE ET CONTRÔLE",
+      "de-DE": "GALERIE UND STEUERUNG",
+      "zh-CN": "图库与控制"
     },
     "about.read": {
       "en-US": "OK read | BACK menu",
       "pt-BR": "OK ler | VOLTAR menu",
       "es": "OK leer | ATRÁS menú",
-      "fr": "OK lire | RETOUR menu"
+      "fr": "OK lire | RETOUR menu",
+      "de-DE": "OK lesen | ZURÜCK Menü",
+      "zh-CN": "确认键 阅读 | 返回键 菜单"
     },
     "about.detail": {
       "en-US": "OK details | BACK menu",
       "pt-BR": "OK detalhes | VOLTAR menu",
       "es": "OK detalles | ATRÁS menú",
-      "fr": "OK détails | RETOUR menu"
+      "fr": "OK détails | RETOUR menu",
+      "de-DE": "OK Details | ZURÜCK Menü",
+      "zh-CN": "确认键 详情 | 返回键 菜单"
     },
     "about.skip": {
       "en-US": "OK skip to end | BACK exit",
       "pt-BR": "OK ir ao final | VOLTAR sair",
       "es": "OK ir al final | ATRÁS salir",
-      "fr": "OK aller à la fin | RETOUR quitter"
+      "fr": "OK aller à la fin | RETOUR quitter",
+      "de-DE": "OK zum Ende | ZURÜCK beenden",
+      "zh-CN": "确认键 跳到结尾 | 返回键 退出"
     },
     "awake.battery": {
       "en-US": "On: prevents sleep, uses more battery.",
       "pt-BR": "Ligada: evita descanso e gasta mais bateria.",
       "es": "Activa: evita el reposo y gasta más batería.",
-      "fr": "Actif : évite la veille, consomme plus."
+      "fr": "Actif : évite la veille, consomme plus.",
+      "de-DE": "Ein: kein Ruhemodus, höherer Akkuverbrauch.",
+      "zh-CN": "开启：防止休眠，耗电更多。"
     },
     "awake.normal": {
       "en-US": "Off: normal sleep.",
       "pt-BR": "Desligada: descanso normal.",
       "es": "Inactiva: reposo normal.",
-      "fr": "Inactif : veille normale."
+      "fr": "Inactif : veille normale.",
+      "de-DE": "Aus: normaler Ruhemodus.",
+      "zh-CN": "关闭：正常休眠。"
     },
     "awake.shutdown": {
       "en-US": "Turn the goggles off when finished.",
       "pt-BR": "Desligue os óculos ao terminar.",
       "es": "Apaga las gafas al terminar.",
-      "fr": "Éteignez les lunettes après usage."
+      "fr": "Éteignez les lunettes après usage.",
+      "de-DE": "Brille nach Gebrauch ausschalten.",
+      "zh-CN": "使用完毕后请关闭飞行眼镜。"
     },
     "awake.qol": {
-      "en-US": "Install compatible QoL 0.2.0.",
-      "pt-BR": "Instale QoL 0.2.0 compatível.",
-      "es": "Instala QoL 0.2.0 compatible.",
-      "fr": "Installez QoL 0.2.0 compatible."
+      "en-US": "Install compatible QoL 0.3.0.",
+      "pt-BR": "Instale QoL 0.3.0 compatível.",
+      "es": "Instala QoL 0.3.0 compatible.",
+      "fr": "Installez QoL 0.3.0 compatible.",
+      "de-DE": "Kompatibles QoL 0.3.0 installieren.",
+      "zh-CN": "请安装兼容的 QoL 0.3.0。"
     },
     "awake.saved": {
       "en-US": "Change saved.",
       "pt-BR": "Alteração salva.",
       "es": "Cambio guardado.",
-      "fr": "Modification enregistrée."
+      "fr": "Modification enregistrée.",
+      "de-DE": "Änderung gespeichert.",
+      "zh-CN": "更改已保存。"
     },
     "awake.failed": {
       "en-US": "Change failed. Check QoL.",
       "pt-BR": "Falha ao alterar. Confira QoL.",
       "es": "Error al cambiar. Revisa QoL.",
-      "fr": "Échec. Vérifiez QoL."
+      "fr": "Échec. Vérifiez QoL.",
+      "de-DE": "Änderung fehlgeschlagen. QoL prüfen.",
+      "zh-CN": "更改失败，请检查 QoL。"
     },
     "awake.confirm_on": {
       "en-US": "Keep awake until disabled?",
       "pt-BR": "Manter ativa até desligar a opção?",
       "es": "¿Mantener activa hasta desactivar la opción?",
-      "fr": "Garder actif jusqu’à désactivation ?"
+      "fr": "Garder actif jusqu’à désactivation ?",
+      "de-DE": "Bis zur Deaktivierung aktiv halten?",
+      "zh-CN": "保持常亮，直到手动关闭？"
     },
     "awake.confirm_off": {
       "en-US": "Return to normal sleep?",
       "pt-BR": "Voltar ao descanso normal?",
       "es": "¿Volver al reposo normal?",
-      "fr": "Rétablir la veille normale ?"
+      "fr": "Rétablir la veille normale ?",
+      "de-DE": "Normalen Ruhemodus wieder aktivieren?",
+      "zh-CN": "恢复正常休眠？"
     },
     "gallery.media_unavailable": {
       "en-US": "Card or file unavailable.",
       "pt-BR": "Cartão ou arquivo indisponível.",
       "es": "Tarjeta o archivo no disponible.",
-      "fr": "Carte ou fichier indisponible."
+      "fr": "Carte ou fichier indisponible.",
+      "de-DE": "Karte oder Datei nicht verfügbar.",
+      "zh-CN": "存储卡或文件不可用。"
     },
     "gallery.preview_only": {
       "en-US": "Preview only. Use baseline JPG 1920×1080.",
       "pt-BR": "Só prévia. Use JPG baseline 1920×1080.",
       "es": "Solo vista previa. Usa JPG baseline 1920×1080.",
-      "fr": "Aperçu seul. Utilisez JPG baseline 1920×1080."
+      "fr": "Aperçu seul. Utilisez JPG baseline 1920×1080.",
+      "de-DE": "Nur Vorschau. Baseline-JPG 1920×1080 verwenden.",
+      "zh-CN": "仅预览。请使用 1920×1080 基线 JPG。"
     },
     "gallery.converted": {
       "en-US": "Image converted. OK to apply.",
       "pt-BR": "Imagem convertida. OK para aplicar.",
       "es": "Imagen convertida. OK para aplicar.",
-      "fr": "Image convertie. OK pour appliquer."
+      "fr": "Image convertie. OK pour appliquer.",
+      "de-DE": "Bild konvertiert. OK zum Anwenden.",
+      "zh-CN": "图片已转换，按确认键应用。"
     },
     "gallery.convert_failed": {
       "en-US": "Invalid conversion. Nothing changed.",
       "pt-BR": "Conversão inválida. Nenhuma alteração.",
       "es": "Conversión inválida. Sin cambios.",
-      "fr": "Conversion invalide. Aucun changement."
+      "fr": "Conversion invalide. Aucun changement.",
+      "de-DE": "Konvertierung ungültig. Nichts geändert.",
+      "zh-CN": "转换无效，未进行任何更改。"
     },
     "gallery.orientation": {
       "en-US": "Unsupported orientation or color profile.",
       "pt-BR": "Orientação ou perfil de cor não suportado.",
       "es": "Orientación o perfil de color no compatible.",
-      "fr": "Orientation ou profil couleur non pris en charge."
+      "fr": "Orientation ou profil couleur non pris en charge.",
+      "de-DE": "Ausrichtung oder Farbprofil nicht unterstützt.",
+      "zh-CN": "不支持的图像方向或色彩配置。"
     },
     "media.invalid": {
       "en-US": "File invalid or unsupported.",
       "pt-BR": "Arquivo inválido ou não suportado.",
       "es": "Archivo inválido o no compatible.",
-      "fr": "Fichier invalide ou non pris en charge."
+      "fr": "Fichier invalide ou non pris en charge.",
+      "de-DE": "Datei ungültig oder nicht unterstützt.",
+      "zh-CN": "文件无效或不受支持。"
     },
     "gallery.page": {
       "en-US": "%zu items | %zu of %zu%s",
       "pt-BR": "%zu itens | %zu de %zu%s",
       "es": "%zu elementos | %zu de %zu%s",
-      "fr": "%zu éléments | %zu sur %zu%s"
+      "fr": "%zu éléments | %zu sur %zu%s",
+      "de-DE": "%zu Bilder | %zu von %zu%s",
+      "zh-CN": "%zu 张图片 | 第 %zu/%zu 页%s"
     },
     "gallery.partial": {
       "en-US": " (partial)",
       "pt-BR": " (parcial)",
       "es": " (parcial)",
-      "fr": " (partiel)"
+      "fr": " (partiel)",
+      "de-DE": " (teilweise)",
+      "zh-CN": "（部分）"
     },
     "gallery.bad_size": {
       "en-US": "%zu file(s) with invalid size.",
       "pt-BR": "%zu arquivo(s) com tamanho inválido.",
       "es": "%zu archivo(s) con tamaño inválido.",
-      "fr": "%zu fichier(s) de taille invalide."
+      "fr": "%zu fichier(s) de taille invalide.",
+      "de-DE": "%zu Datei(en) mit ungültiger Größe.",
+      "zh-CN": "%zu 个文件大小无效。"
     },
     "gallery.card_changed": {
       "en-US": "File or card changed. Select again.",
       "pt-BR": "Arquivo ou cartão mudou. Selecione novamente.",
       "es": "El archivo o la tarjeta cambió. Selecciona de nuevo.",
-      "fr": "Fichier ou carte modifié. Sélectionnez à nouveau."
+      "fr": "Fichier ou carte modifié. Sélectionnez à nouveau.",
+      "de-DE": "Datei oder Karte geändert. Neu auswählen.",
+      "zh-CN": "文件或存储卡已变化，请重新选择。"
     },
     "restore.working": {
       "en-US": "Changing wallpaper...",
       "pt-BR": "Alterando fundo...",
       "es": "Cambiando fondo...",
-      "fr": "Modification du fond..."
+      "fr": "Modification du fond...",
+      "de-DE": "Hintergrund wird geändert…",
+      "zh-CN": "正在更换壁纸…"
     },
     "awake.toggle_on": {
       "en-US": "OK enable | BACK exit",
       "pt-BR": "OK ligar | VOLTAR sair",
       "es": "OK activar | ATRÁS salir",
-      "fr": "OK activer | RETOUR quitter"
+      "fr": "OK activer | RETOUR quitter",
+      "de-DE": "OK aktivieren | ZURÜCK Menü",
+      "zh-CN": "确认键 开启 | 返回键 菜单"
     },
     "awake.toggle_off": {
       "en-US": "OK disable | BACK exit",
       "pt-BR": "OK desligar | VOLTAR sair",
       "es": "OK desactivar | ATRÁS salir",
-      "fr": "OK désactiver | RETOUR quitter"
+      "fr": "OK désactiver | RETOUR quitter",
+      "de-DE": "OK deaktivieren | ZURÜCK Menü",
+      "zh-CN": "确认键 关闭 | 返回键 菜单"
     },
     "about.manager": {
       "en-US": "Wallpaper manager for DJI Goggles N3",
       "pt-BR": "Galeria no seu DJI Goggles N3",
       "es": "Gestor de fondos para DJI Goggles N3",
-      "fr": "Gestionnaire de fonds pour DJI Goggles N3"
+      "fr": "Gestionnaire de fonds pour DJI Goggles N3",
+      "de-DE": "Hintergrundmanager für DJI Goggles N3",
+      "zh-CN": "DJI Goggles N3 壁纸管理器"
     },
     "about.gallery_sd": {
       "en-US": "microSD: images and thumbnails.",
       "pt-BR": "Galeria microSD: imagens e miniaturas.",
       "es": "microSD: imágenes y miniaturas.",
-      "fr": "microSD : images et miniatures."
+      "fr": "microSD : images et miniatures.",
+      "de-DE": "microSD: Bilder und Miniaturansichten.",
+      "zh-CN": "microSD：图片和缩略图。"
     },
     "about.awake": {
       "en-US": "Keep screen awake: optional QoL.",
       "pt-BR": "Manter tela ativa: controle opcional (QoL).",
       "es": "Mantener pantalla activa: QoL opcional.",
-      "fr": "Écran actif : QoL facultatif."
+      "fr": "Écran actif : QoL facultatif.",
+      "de-DE": "Bildschirm aktiv halten: optionales QoL.",
+      "zh-CN": "屏幕常亮：可选 QoL。"
     },
     "about.sleep": {
       "en-US": "Prevents inactivity sleep; bench only.",
       "pt-BR": "Evita descanso por inatividade; apenas em bancada.",
       "es": "Evita reposo por inactividad; solo en banco.",
-      "fr": "Évite la veille ; sur établi uniquement."
+      "fr": "Évite la veille ; sur établi uniquement.",
+      "de-DE": "Kein Ruhemodus bei Inaktivität; nur am Prüfplatz.",
+      "zh-CN": "防止闲置休眠；仅限台架测试。"
     },
     "about.bench": {
       "en-US": "Bench use only, not in operation.",
       "pt-BR": "Use somente em bancada, fora de operação.",
       "es": "Usa solo en banco, fuera de operación.",
-      "fr": "Utilisez uniquement sur établi, hors service."
+      "fr": "Utilisez uniquement sur établi, hors service.",
+      "de-DE": "Nur am Prüfplatz, nicht im Betrieb.",
+      "zh-CN": "仅限台架测试，不得在运行中使用。"
     },
     "about.gallery_action": {
       "en-US": "OK gallery | BACK menu",
       "pt-BR": "OK galeria | VOLTAR menu",
       "es": "OK galería | ATRÁS menú",
-      "fr": "OK galerie | RETOUR menu"
+      "fr": "OK galerie | RETOUR menu",
+      "de-DE": "OK Galerie | ZURÜCK Menü",
+      "zh-CN": "确认键 图库 | 返回键 菜单"
     },
     "about.menu": {
       "en-US": "BACK menu",
       "pt-BR": "VOLTAR menu",
       "es": "ATRÁS menú",
-      "fr": "RETOUR menu"
+      "fr": "RETOUR menu",
+      "de-DE": "ZURÜCK Menü",
+      "zh-CN": "返回 菜单"
     },
     "language.choose": {
       "en-US": "Select a language",
       "pt-BR": "Selecione um idioma",
       "es": "Selecciona un idioma",
-      "fr": "Choisissez une langue"
+      "fr": "Choisissez une langue",
+      "de-DE": "Sprache auswählen",
+      "zh-CN": "选择语言"
     },
     "language.controls": {
       "en-US": "UP/DOWN choose | OK save | BACK menu",
       "pt-BR": "CIMA/BAIXO escolher | OK salvar | VOLTAR menu",
       "es": "ARRIBA/ABAJO elegir | OK guardar | ATRÁS menú",
-      "fr": "HAUT/BAS choisir | OK enregistrer | RETOUR menu"
+      "fr": "HAUT/BAS choisir | OK enregistrer | RETOUR menu",
+      "de-DE": "HOCH/RUNTER wählen | OK speichern | ZURÜCK Menü",
+      "zh-CN": "上下键 选择 | 确认键 保存 | 返回键 菜单"
     },
     "language.current": {
       "en-US": "Current language",
       "pt-BR": "Idioma atual",
       "es": "Idioma actual",
-      "fr": "Langue actuelle"
+      "fr": "Langue actuelle",
+      "de-DE": "Aktuelle Sprache",
+      "zh-CN": "当前语言"
     },
     "about.local": {
       "en-US": "Your local",
       "pt-BR": "Seu gerenciador local",
       "es": "Tu gestor local",
-      "fr": "Votre gestionnaire local"
+      "fr": "Votre gestionnaire local",
+      "de-DE": "Ihr lokaler",
+      "zh-CN": "您的本地"
     },
     "about.confirm": {
       "en-US": "with your confirmation.",
       "pt-BR": "com sua confirmação.",
       "es": "con tu confirmación.",
-      "fr": "avec votre confirmation."
+      "fr": "avec votre confirmation.",
+      "de-DE": "mit Ihrer Bestätigung.",
+      "zh-CN": "经您确认。"
     },
     "about.gallery_short": {
       "en-US": "Gallery and thumbnails.",
       "pt-BR": "Galeria e miniaturas.",
       "es": "Galería y miniaturas.",
-      "fr": "Galerie et miniatures."
+      "fr": "Galerie et miniatures.",
+      "de-DE": "Galerie und Miniaturansichten.",
+      "zh-CN": "图库和缩略图。"
     },
     "about.formats": {
       "en-US": "JPG, PNG, WebP and BMP photos",
       "pt-BR": "Fotos JPG, PNG, WebP e BMP",
       "es": "Fotos JPG, PNG, WebP y BMP",
-      "fr": "Photos JPG, PNG, WebP et BMP"
+      "fr": "Photos JPG, PNG, WebP et BMP",
+      "de-DE": "Fotos: JPG, PNG, WebP und BMP",
+      "zh-CN": "JPG、PNG、WebP 和 BMP 照片"
     },
     "about.limits": {
       "en-US": "within supported limits.",
       "pt-BR": "dentro dos limites.",
       "es": "dentro de los límites.",
-      "fr": "dans les limites prises en charge."
+      "fr": "dans les limites prises en charge.",
+      "de-DE": "im unterstützten Rahmen.",
+      "zh-CN": "在支持范围内。"
     },
     "about.apply_short": {
       "en-US": "Apply static wallpaper.",
       "pt-BR": "Aplique fundo estático.",
       "es": "Aplica fondo estático.",
-      "fr": "Appliquez un fond fixe."
+      "fr": "Appliquez un fond fixe.",
+      "de-DE": "Statischen Hintergrund anwenden.",
+      "zh-CN": "应用静态壁纸。"
     },
     "about.awake_short": {
       "en-US": "Screen awake: optional QoL.",
       "pt-BR": "Tela ativa: QoL opcional.",
       "es": "Pantalla activa: QoL opcional.",
-      "fr": "Écran actif : QoL facultatif."
+      "fr": "Écran actif : QoL facultatif.",
+      "de-DE": "Bildschirm aktiv: optionales QoL.",
+      "zh-CN": "屏幕常亮：可选 QoL。"
     },
     "about.limited": {
       "en-US": "Limited features.",
       "pt-BR": "Recursos limitados.",
       "es": "Funciones limitadas.",
-      "fr": "Fonctions limitées."
+      "fr": "Fonctions limitées.",
+      "de-DE": "Begrenzter Funktionsumfang.",
+      "zh-CN": "功能有限。"
     },
     "about.reversible": {
       "en-US": "Reversible operation.",
       "pt-BR": "Operação reversível.",
       "es": "Operación reversible.",
-      "fr": "Opération réversible."
+      "fr": "Opération réversible.",
+      "de-DE": "Änderungen sind umkehrbar.",
+      "zh-CN": "操作可撤销。"
     },
     "about.format_static": {
       "en-US": "JPG, PNG, WebP, BMP: static wallpaper.",
       "pt-BR": "JPG, PNG, WebP, BMP: fundo estático.",
       "es": "JPG, PNG, WebP, BMP: fondo estático.",
-      "fr": "JPG, PNG, WebP, BMP : fond fixe."
+      "fr": "JPG, PNG, WebP, BMP : fond fixe.",
+      "de-DE": "JPG, PNG, WebP, BMP: statischer Hintergrund.",
+      "zh-CN": "JPG、PNG、WebP、BMP：静态壁纸。"
     },
     "source.dji_dcim": {
       "en-US": "DJI Gallery: photos in DCIM.",
       "pt-BR": "DJI Gallery: fotos de DCIM.",
       "es": "DJI Gallery: fotos de DCIM.",
-      "fr": "DJI Gallery : photos dans DCIM."
+      "fr": "DJI Gallery : photos dans DCIM.",
+      "de-DE": "DJI-Galerie: Fotos unter DCIM.",
+      "zh-CN": "DJI 图库：DCIM 中的照片。"
     },
     "source.readonly": {
       "en-US": "Read-only. No files will be changed.",
       "pt-BR": "Somente leitura. Nenhum arquivo será alterado.",
       "es": "Solo lectura. No se modificará ningún archivo.",
-      "fr": "Lecture seule. Aucun fichier ne sera modifié."
+      "fr": "Lecture seule. Aucun fichier ne sera modifié.",
+      "de-DE": "Schreibgeschützt. Keine Dateien ändern sich.",
+      "zh-CN": "只读，不会更改任何文件。"
     },
     "source.dji_readonly": {
       "en-US": "DCIM photos, read-only.",
       "pt-BR": "Fotos em DCIM, somente leitura.",
       "es": "Fotos en DCIM, solo lectura.",
-      "fr": "Photos dans DCIM, en lecture seule."
+      "fr": "Photos dans DCIM, en lecture seule.",
+      "de-DE": "DCIM-Fotos, nur lesend.",
+      "zh-CN": "DCIM 照片，仅限读取。"
     },
     "source.dcim_absent": {
       "en-US": "DCIM folder not found",
       "pt-BR": "Pasta DCIM não encontrada",
       "es": "Carpeta DCIM no encontrada",
-      "fr": "Dossier DCIM introuvable"
+      "fr": "Dossier DCIM introuvable",
+      "de-DE": "DCIM-Ordner nicht gefunden",
+      "zh-CN": "未找到 DCIM 文件夹"
     },
     "gallery.compatible": {
       "en-US": "Use compatible images only.",
       "pt-BR": "Use somente imagens compatíveis.",
       "es": "Usa solo imágenes compatibles.",
-      "fr": "Utilisez uniquement des images compatibles."
+      "fr": "Utilisez uniquement des images compatibles.",
+      "de-DE": "Nur kompatible Bilder verwenden.",
+      "zh-CN": "仅使用兼容的图片。"
     },
     "about.sd_required": {
       "en-US": "MicroSD required.",
       "pt-BR": "MicroSD obrigatório.",
       "es": "MicroSD obligatoria.",
-      "fr": "MicroSD requise."
+      "fr": "MicroSD requise.",
+      "de-DE": "microSD erforderlich.",
+      "zh-CN": "需要 microSD 卡。"
     },
     "about.dji_dcim": {
       "en-US": "DJI Gallery: DCIM photos.",
       "pt-BR": "DJI Gallery: fotos DCIM.",
       "es": "DJI Gallery: fotos DCIM.",
-      "fr": "DJI Gallery : photos DCIM."
+      "fr": "DJI Gallery : photos DCIM.",
+      "de-DE": "DJI-Galerie: DCIM-Fotos.",
+      "zh-CN": "DJI 图库：DCIM 照片。"
     },
     "about.preserved": {
       "en-US": "Original images preserved.",
       "pt-BR": "Imagens originais preservadas.",
       "es": "Imágenes originales conservadas.",
-      "fr": "Images originales préservées."
+      "fr": "Images originales préservées.",
+      "de-DE": "Originalbilder bleiben erhalten.",
+      "zh-CN": "保留原始图片。"
     },
     "about.slogan": {
       "en-US": "Your wallpapers. Your goggles. Your choice.",
       "pt-BR": "Seus fundos. Seus óculos. Sua escolha.",
       "es": "Tus fondos. Tus gafas. Tu elección.",
-      "fr": "Vos fonds. Vos lunettes. Votre choix."
+      "fr": "Vos fonds. Vos lunettes. Votre choix.",
+      "de-DE": "Ihre Hintergründe. Ihre Brille. Ihre Wahl.",
+      "zh-CN": "您的壁纸，您的眼镜，您的选择。"
     },
     "about.micro": {
       "en-US": "microSD wallpaper manager.",
       "pt-BR": "de wallpapers microSD.",
       "es": "de fondos microSD.",
-      "fr": "de fonds microSD."
+      "fr": "de fonds microSD.",
+      "de-DE": "microSD-Hintergrundmanager.",
+      "zh-CN": "microSD 壁纸管理器。"
     },
     "language.dir_error": {
       "en-US": "Language storage unavailable. Reopen the app.",
       "pt-BR": "Armazenamento de idioma indisponível. Reabra o app.",
       "es": "Almacenamiento no disponible. Reabre la app.",
-      "fr": "Stockage de langue indisponible. Rouvrez l’application."
+      "fr": "Stockage de langue indisponible. Rouvrez l’application.",
+      "de-DE": "Sprachspeicher nicht verfügbar. App neu öffnen.",
+      "zh-CN": "语言存储不可用，请重新打开应用。"
     },
     "language.invalid_pref": {
       "en-US": "Invalid preference preserved. Language unchanged.",
       "pt-BR": "Preferência inválida preservada. Idioma inalterado.",
       "es": "Preferencia inválida conservada. Idioma sin cambios.",
-      "fr": "Préférence invalide conservée. Langue inchangée."
+      "fr": "Préférence invalide conservée. Langue inchangée.",
+      "de-DE": "Ungültige Einstellung erhalten. Sprache unverändert.",
+      "zh-CN": "已保留无效设置，语言未更改。"
     },
     "language.busy": {
       "en-US": "Settings busy. Reopen the app.",
       "pt-BR": "Configuração ocupada. Reabra o app.",
       "es": "Configuración ocupada. Reabre la app.",
-      "fr": "Paramètres occupés. Rouvrez l’application."
+      "fr": "Paramètres occupés. Rouvrez l’application.",
+      "de-DE": "Einstellungen belegt. App neu öffnen.",
+      "zh-CN": "设置忙碌，请重新打开应用。"
     },
     "language.conflict": {
       "en-US": "Settings changed. Reopen and try again.",
       "pt-BR": "Configuração mudou. Reabra e tente novamente.",
       "es": "La configuración cambió. Reabre e inténtalo de nuevo.",
-      "fr": "Paramètres modifiés. Rouvrez et réessayez."
+      "fr": "Paramètres modifiés. Rouvrez et réessayez.",
+      "de-DE": "Einstellungen geändert. App neu öffnen.",
+      "zh-CN": "设置已变化，请重新打开应用后重试。"
     },
     "language.verify_error": {
       "en-US": "Could not verify save. Reopen the app.",
       "pt-BR": "Não foi possível confirmar a gravação. Reabra o app.",
       "es": "No se pudo verificar el guardado. Reabre la app.",
-      "fr": "Enregistrement non vérifié. Rouvrez l’application."
+      "fr": "Enregistrement non vérifié. Rouvrez l’application.",
+      "de-DE": "Speicherung nicht bestätigt. App neu öffnen.",
+      "zh-CN": "无法确认保存，请重新打开应用。"
     },
     "hub.controls": {
       "en-US": "UP/DOWN choose | OK open | BACK exit",
       "pt-BR": "CIMA/BAIXO escolher | OK abrir | VOLTAR sair",
       "es": "ARRIBA/ABAJO elegir | OK abrir | ATRÁS salir",
-      "fr": "HAUT/BAS choisir | OK ouvrir | RETOUR quitter"
+      "fr": "HAUT/BAS choisir | OK ouvrir | RETOUR quitter",
+      "de-DE": "HOCH/RUNTER wählen | OK öffnen | ZURÜCK beenden",
+      "zh-CN": "上下键 选择 | 确认键 打开 | 返回键 退出"
+    },
+    "language.de": {
+      "en-US": "Deutsch",
+      "pt-BR": "Deutsch",
+      "es": "Deutsch",
+      "fr": "Deutsch",
+      "de-DE": "Deutsch",
+      "zh-CN": "Deutsch"
+    },
+    "language.zh": {
+      "en-US": "简体中文",
+      "pt-BR": "简体中文",
+      "es": "简体中文",
+      "fr": "简体中文",
+      "de-DE": "简体中文",
+      "zh-CN": "简体中文"
+    },
+    "about.country": {
+      "en-US": "Brazil",
+      "pt-BR": "Brasil",
+      "es": "Brasil",
+      "fr": "Brasil",
+      "de-DE": "Brasilien",
+      "zh-CN": "巴西"
     }
   }
 }
