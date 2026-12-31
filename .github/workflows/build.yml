@@ -1,8 +1,8 @@
-name: Build and attest Wallpaper Commander 0.1.0
+name: Build and attest Wallpaper Commander 0.2.1
 on:
   push:
     tags:
-      - 'v0.1.0'
+      - 'v0.2.1'
 permissions:
   contents: write
   id-token: write
