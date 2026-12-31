@@ -1,0 +1,696 @@
+{
+  "schema": 1,
+  "default": "en-US",
+  "languages": [
+    "en-US",
+    "pt-BR",
+    "es",
+    "fr"
+  ],
+  "strings": {
+    "language": {
+      "en-US": "Language",
+      "pt-BR": "Idioma",
+      "es": "Idioma",
+      "fr": "Langue"
+    },
+    "language.en": {
+      "en-US": "English (United States)",
+      "pt-BR": "English (United States)",
+      "es": "English (United States)",
+      "fr": "English (United States)"
+    },
+    "language.pt": {
+      "en-US": "Português do Brasil",
+      "pt-BR": "Português do Brasil",
+      "es": "Português do Brasil",
+      "fr": "Português do Brasil"
+    },
+    "language.es": {
+      "en-US": "Español",
+      "pt-BR": "Español",
+      "es": "Español",
+      "fr": "Español"
+    },
+    "language.fr": {
+      "en-US": "Français",
+      "pt-BR": "Français",
+      "es": "Français",
+      "fr": "Français"
+    },
+    "language.saved": {
+      "en-US": "Language saved.",
+      "pt-BR": "Idioma salvo.",
+      "es": "Idioma guardado.",
+      "fr": "Langue enregistrée."
+    },
+    "language.error": {
+      "en-US": "Language not saved.",
+      "pt-BR": "Idioma não salvo.",
+      "es": "Idioma no guardado.",
+      "fr": "Langue non enregistrée."
+    },
+    "menu.gallery": {
+      "en-US": "Gallery",
+      "pt-BR": "Galeria",
+      "es": "Galería",
+      "fr": "Galerie"
+    },
+    "menu.restore": {
+      "en-US": "Restore DJI wallpaper",
+      "pt-BR": "Restaurar fundo DJI",
+      "es": "Restaurar fondo DJI",
+      "fr": "Restaurer le fond DJI"
+    },
+    "menu.awake": {
+      "en-US": "Keep screen awake",
+      "pt-BR": "Manter tela ativa",
+      "es": "Mantener pantalla activa",
+      "fr": "Garder l’écran actif"
+    },
+    "menu.about": {
+      "en-US": "About",
+      "pt-BR": "Sobre",
+      "es": "Acerca de",
+      "fr": "À propos"
+    },
+    "gallery.select": {
+      "en-US": "Choose your wallpaper",
+      "pt-BR": "Escolha seu fundo",
+      "es": "Elige tu fondo",
+      "fr": "Choisissez votre fond"
+    },
+    "gallery.sd.absent": {
+      "en-US": "Insert a microSD card to use Wallpaper Commander.",
+      "pt-BR": "Insira um cartão microSD para usar o Wallpaper Commander.",
+      "es": "Inserta una tarjeta microSD para usar Wallpaper Commander.",
+      "fr": "Insérez une carte microSD pour utiliser Wallpaper Commander."
+    },
+    "gallery.sd.unavailable": {
+      "en-US": "Card unavailable. Reconnect or wait.",
+      "pt-BR": "Cartão indisponível. Reconecte ou aguarde.",
+      "es": "Tarjeta no disponible. Reconecta o espera.",
+      "fr": "Carte indisponible. Reconnectez ou attendez."
+    },
+    "gallery.empty": {
+      "en-US": "No images found",
+      "pt-BR": "Nenhuma imagem encontrada",
+      "es": "No se encontraron imágenes",
+      "fr": "Aucune image trouvée"
+    },
+    "gallery.sd.unknown": {
+      "en-US": "SD card not recognized",
+      "pt-BR": "Cartão não reconhecido",
+      "es": "Tarjeta no reconocida",
+      "fr": "Carte non reconnue"
+    },
+    "gallery.photos": {
+      "en-US": "Photos: JPG, PNG, WebP and BMP.",
+      "pt-BR": "Fotos: JPG, PNG, WebP e BMP.",
+      "es": "Fotos: JPG, PNG, WebP y BMP.",
+      "fr": "Photos : JPG, PNG, WebP et BMP."
+    },
+    "gallery.loading": {
+      "en-US": "Loading...",
+      "pt-BR": "Carregando...",
+      "es": "Cargando...",
+      "fr": "Chargement..."
+    },
+    "gallery.loading_image": {
+      "en-US": "Loading image...",
+      "pt-BR": "Carregando imagem...",
+      "es": "Cargando imagen...",
+      "fr": "Chargement de l’image..."
+    },
+    "gallery.type.photo": {
+      "en-US": "PHOTO",
+      "pt-BR": "FOTO",
+      "es": "FOTO",
+      "fr": "PHOTO"
+    },
+    "gallery.err.timeout": {
+      "en-US": "Timed out",
+      "pt-BR": "Tempo esgotado",
+      "es": "Tiempo agotado",
+      "fr": "Délai dépassé"
+    },
+    "gallery.err.metadata": {
+      "en-US": "Unsupported metadata",
+      "pt-BR": "Metadados não suportados",
+      "es": "Metadatos no compatibles",
+      "fr": "Métadonnées non prises en charge"
+    },
+    "gallery.err.file": {
+      "en-US": "Invalid file",
+      "pt-BR": "Arquivo inválido",
+      "es": "Archivo no válido",
+      "fr": "Fichier non valide"
+    },
+    "action.back": {
+      "en-US": "BACK menu",
+      "pt-BR": "VOLTAR menu",
+      "es": "ATRÁS menú",
+      "fr": "RETOUR menu"
+    },
+    "action.confirm": {
+      "en-US": "OK confirm | BACK cancel",
+      "pt-BR": "OK confirmar | VOLTAR cancelar",
+      "es": "OK confirmar | ATRÁS cancelar",
+      "fr": "OK confirmer | RETOUR annuler"
+    },
+    "action.open": {
+      "en-US": "OK open | BACK menu",
+      "pt-BR": "OK abrir | VOLTAR menu",
+      "es": "OK abrir | ATRÁS menú",
+      "fr": "OK ouvrir | RETOUR menu"
+    },
+    "action.gallery": {
+      "en-US": "BACK gallery",
+      "pt-BR": "VOLTAR galeria",
+      "es": "ATRÁS galería",
+      "fr": "RETOUR galerie"
+    },
+    "action.apply": {
+      "en-US": "OK apply wallpaper | BACK gallery",
+      "pt-BR": "OK aplicar fundo | VOLTAR galeria",
+      "es": "OK aplicar fondo | ATRÁS galería",
+      "fr": "OK appliquer | RETOUR galerie"
+    },
+    "action.restore": {
+      "en-US": "OK restore | BACK cancel",
+      "pt-BR": "OK restaurar | VOLTAR cancelar",
+      "es": "OK restaurar | ATRÁS cancelar",
+      "fr": "OK restaurer | RETOUR annuler"
+    },
+    "action.bench": {
+      "en-US": "Confirm on the bench, not in flight.",
+      "pt-BR": "Confirme em bancada, sem voo.",
+      "es": "Confirma en banco, sin volar.",
+      "fr": "Confirmez sur établi, hors vol."
+    },
+    "status.applied": {
+      "en-US": "Wallpaper changed. Go back to check.",
+      "pt-BR": "Fundo alterado. Volte para conferir.",
+      "es": "Fondo cambiado. Vuelve para comprobarlo.",
+      "fr": "Fond modifié. Revenez pour vérifier."
+    },
+    "status.busy": {
+      "en-US": "Busy. Try again.",
+      "pt-BR": "Ocupado. Tente novamente.",
+      "es": "Ocupado. Inténtalo de nuevo.",
+      "fr": "Occupé. Réessayez."
+    },
+    "status.custom": {
+      "en-US": "Other custom wallpaper was preserved.",
+      "pt-BR": "Outro fundo personalizado foi preservado.",
+      "es": "Se conservó otro fondo personalizado.",
+      "fr": "L’autre fond personnalisé a été conservé."
+    },
+    "status.unsupported": {
+      "en-US": "Incompatible. Nothing changed.",
+      "pt-BR": "Incompatível. Nenhuma alteração.",
+      "es": "Incompatible. Sin cambios.",
+      "fr": "Incompatible. Aucun changement."
+    },
+    "status.conflict": {
+      "en-US": "Settings changed. Try again.",
+      "pt-BR": "A configuração mudou. Tente novamente.",
+      "es": "La configuración cambió. Inténtalo de nuevo.",
+      "fr": "La configuration a changé. Réessayez."
+    },
+    "status.uncertain": {
+      "en-US": "Uncertain result. Restore DJI wallpaper.",
+      "pt-BR": "Resultado incerto. Restaure o fundo DJI.",
+      "es": "Resultado incierto. Restaura el fondo DJI.",
+      "fr": "Résultat incertain. Restaurez le fond DJI."
+    },
+    "status.failed": {
+      "en-US": "Could not change wallpaper.",
+      "pt-BR": "Não foi possível alterar o fundo.",
+      "es": "No se pudo cambiar el fondo.",
+      "fr": "Impossible de changer le fond."
+    },
+    "awake.on": {
+      "en-US": "ON",
+      "pt-BR": "LIGADA",
+      "es": "ACTIVA",
+      "fr": "ACTIF"
+    },
+    "awake.off": {
+      "en-US": "OFF",
+      "pt-BR": "DESLIGADA",
+      "es": "INACTIVA",
+      "fr": "INACTIF"
+    },
+    "awake.unavailable": {
+      "en-US": "Unavailable",
+      "pt-BR": "Indisponível",
+      "es": "No disponible",
+      "fr": "Indisponible"
+    },
+    "restore.original": {
+      "en-US": "Return to the original wallpaper",
+      "pt-BR": "Voltar ao fundo original",
+      "es": "Volver al fondo original",
+      "fr": "Revenir au fond d’origine"
+    },
+    "restore.preserve": {
+      "en-US": "Your images will be preserved.",
+      "pt-BR": "Suas imagens serão preservadas.",
+      "es": "Se conservarán tus imágenes.",
+      "fr": "Vos images seront conservées."
+    },
+    "about.photos": {
+      "en-US": "Photos and thumbnails.",
+      "pt-BR": "Fotos e miniaturas.",
+      "es": "Fotos y miniaturas.",
+      "fr": "Photos et miniatures."
+    },
+    "about.static": {
+      "en-US": "Apply a static wallpaper.",
+      "pt-BR": "Aplique um fundo estático.",
+      "es": "Aplica un fondo estático.",
+      "fr": "Appliquez un fond fixe."
+    },
+    "about.legal": {
+      "en-US": "LEGAL NOTICE",
+      "pt-BR": "AVISO LEGAL",
+      "es": "AVISO LEGAL",
+      "fr": "MENTIONS LÉGALES"
+    },
+    "about.independent": {
+      "en-US": "Free and independent software, no warranty.",
+      "pt-BR": "Software livre e independente, sem garantia.",
+      "es": "Software libre e independiente, sin garantía.",
+      "fr": "Logiciel libre et indépendant, sans garantie."
+    },
+    "about.dji": {
+      "en-US": "Not affiliated with, authorized or endorsed by DJI.",
+      "pt-BR": "Sem afiliação, autorização ou endosso da DJI.",
+      "es": "Sin afiliación, autorización ni respaldo de DJI.",
+      "fr": "Sans affiliation, autorisation ni approbation de DJI."
+    },
+    "about.risk": {
+      "en-US": "Install and use at your own risk,",
+      "pt-BR": "Instalação e uso por sua conta e risco,",
+      "es": "Instala y usa bajo tu responsabilidad,",
+      "fr": "Installation et utilisation à vos risques,"
+    },
+    "about.law": {
+      "en-US": "within the limits of the law.",
+      "pt-BR": "nos limites da lei.",
+      "es": "dentro de los límites legales.",
+      "fr": "dans les limites de la loi."
+    },
+    "about.community": {
+      "en-US": "Made for the Tinkerglass community.",
+      "pt-BR": "Desenvolvido para a comunidade Tinkerglass.",
+      "es": "Desarrollado para la comunidad Tinkerglass.",
+      "fr": "Créé pour la communauté Tinkerglass."
+    },
+    "about.license": {
+      "en-US": "License: AGPL-3.0-or-later",
+      "pt-BR": "Licença: AGPL-3.0-or-later",
+      "es": "Licencia: AGPL-3.0-or-later",
+      "fr": "Licence : AGPL-3.0-or-later"
+    },
+    "about.version": {
+      "en-US": "Version",
+      "pt-BR": "Versão",
+      "es": "Versión",
+      "fr": "Version"
+    },
+    "about.creator": {
+      "en-US": "Project Creator & Technical Product Lead",
+      "pt-BR": "Criador do projeto e líder técnico",
+      "es": "Creador del proyecto y líder técnico",
+      "fr": "Créateur du projet et responsable technique"
+    },
+    "about.features": {
+      "en-US": "GALLERY AND CONTROL",
+      "pt-BR": "GALERIA E CONTROLE",
+      "es": "GALERÍA Y CONTROL",
+      "fr": "GALERIE ET CONTRÔLE"
+    },
+    "about.read": {
+      "en-US": "OK read | BACK menu",
+      "pt-BR": "OK ler | VOLTAR menu",
+      "es": "OK leer | ATRÁS menú",
+      "fr": "OK lire | RETOUR menu"
+    },
+    "about.detail": {
+      "en-US": "OK details | BACK menu",
+      "pt-BR": "OK detalhes | VOLTAR menu",
+      "es": "OK detalles | ATRÁS menú",
+      "fr": "OK détails | RETOUR menu"
+    },
+    "about.skip": {
+      "en-US": "OK skip to end | BACK exit",
+      "pt-BR": "OK ir ao final | VOLTAR sair",
+      "es": "OK ir al final | ATRÁS salir",
+      "fr": "OK aller à la fin | RETOUR quitter"
+    },
+    "awake.battery": {
+      "en-US": "On: prevents sleep, uses more battery.",
+      "pt-BR": "Ligada: evita descanso e gasta mais bateria.",
+      "es": "Activa: evita el reposo y gasta más batería.",
+      "fr": "Actif : évite la veille, consomme plus."
+    },
+    "awake.normal": {
+      "en-US": "Off: normal sleep.",
+      "pt-BR": "Desligada: descanso normal.",
+      "es": "Inactiva: reposo normal.",
+      "fr": "Inactif : veille normale."
+    },
+    "awake.shutdown": {
+      "en-US": "Turn the goggles off when finished.",
+      "pt-BR": "Desligue os óculos ao terminar.",
+      "es": "Apaga las gafas al terminar.",
+      "fr": "Éteignez les lunettes après usage."
+    },
+    "awake.qol": {
+      "en-US": "Install compatible QoL 0.2.0.",
+      "pt-BR": "Instale QoL 0.2.0 compatível.",
+      "es": "Instala QoL 0.2.0 compatible.",
+      "fr": "Installez QoL 0.2.0 compatible."
+    },
+    "awake.saved": {
+      "en-US": "Change saved.",
+      "pt-BR": "Alteração salva.",
+      "es": "Cambio guardado.",
+      "fr": "Modification enregistrée."
+    },
+    "awake.failed": {
+      "en-US": "Change failed. Check QoL.",
+      "pt-BR": "Falha ao alterar. Confira QoL.",
+      "es": "Error al cambiar. Revisa QoL.",
+      "fr": "Échec. Vérifiez QoL."
+    },
+    "awake.confirm_on": {
+      "en-US": "Keep awake until disabled?",
+      "pt-BR": "Manter ativa até desligar a opção?",
+      "es": "¿Mantener activa hasta desactivar la opción?",
+      "fr": "Garder actif jusqu’à désactivation ?"
+    },
+    "awake.confirm_off": {
+      "en-US": "Return to normal sleep?",
+      "pt-BR": "Voltar ao descanso normal?",
+      "es": "¿Volver al reposo normal?",
+      "fr": "Rétablir la veille normale ?"
+    },
+    "gallery.media_unavailable": {
+      "en-US": "Card or file unavailable.",
+      "pt-BR": "Cartão ou arquivo indisponível.",
+      "es": "Tarjeta o archivo no disponible.",
+      "fr": "Carte ou fichier indisponible."
+    },
+    "gallery.preview_only": {
+      "en-US": "Preview only. Use baseline JPG 1920×1080.",
+      "pt-BR": "Só prévia. Use JPG baseline 1920×1080.",
+      "es": "Solo vista previa. Usa JPG baseline 1920×1080.",
+      "fr": "Aperçu seul. Utilisez JPG baseline 1920×1080."
+    },
+    "gallery.converted": {
+      "en-US": "Image converted. OK to apply.",
+      "pt-BR": "Imagem convertida. OK para aplicar.",
+      "es": "Imagen convertida. OK para aplicar.",
+      "fr": "Image convertie. OK pour appliquer."
+    },
+    "gallery.convert_failed": {
+      "en-US": "Invalid conversion. Nothing changed.",
+      "pt-BR": "Conversão inválida. Nenhuma alteração.",
+      "es": "Conversión inválida. Sin cambios.",
+      "fr": "Conversion invalide. Aucun changement."
+    },
+    "gallery.orientation": {
+      "en-US": "Unsupported orientation or color profile.",
+      "pt-BR": "Orientação ou perfil de cor não suportado.",
+      "es": "Orientación o perfil de color no compatible.",
+      "fr": "Orientation ou profil couleur non pris en charge."
+    },
+    "media.invalid": {
+      "en-US": "File invalid or unsupported.",
+      "pt-BR": "Arquivo inválido ou não suportado.",
+      "es": "Archivo inválido o no compatible.",
+      "fr": "Fichier invalide ou non pris en charge."
+    },
+    "gallery.page": {
+      "en-US": "%zu items | %zu of %zu%s",
+      "pt-BR": "%zu itens | %zu de %zu%s",
+      "es": "%zu elementos | %zu de %zu%s",
+      "fr": "%zu éléments | %zu sur %zu%s"
+    },
+    "gallery.partial": {
+      "en-US": " (partial)",
+      "pt-BR": " (parcial)",
+      "es": " (parcial)",
+      "fr": " (partiel)"
+    },
+    "gallery.bad_size": {
+      "en-US": "%zu file(s) with invalid size.",
+      "pt-BR": "%zu arquivo(s) com tamanho inválido.",
+      "es": "%zu archivo(s) con tamaño inválido.",
+      "fr": "%zu fichier(s) de taille invalide."
+    },
+    "gallery.card_changed": {
+      "en-US": "File or card changed. Select again.",
+      "pt-BR": "Arquivo ou cartão mudou. Selecione novamente.",
+      "es": "El archivo o la tarjeta cambió. Selecciona de nuevo.",
+      "fr": "Fichier ou carte modifié. Sélectionnez à nouveau."
+    },
+    "restore.working": {
+      "en-US": "Changing wallpaper...",
+      "pt-BR": "Alterando fundo...",
+      "es": "Cambiando fondo...",
+      "fr": "Modification du fond..."
+    },
+    "awake.toggle_on": {
+      "en-US": "OK enable | BACK exit",
+      "pt-BR": "OK ligar | VOLTAR sair",
+      "es": "OK activar | ATRÁS salir",
+      "fr": "OK activer | RETOUR quitter"
+    },
+    "awake.toggle_off": {
+      "en-US": "OK disable | BACK exit",
+      "pt-BR": "OK desligar | VOLTAR sair",
+      "es": "OK desactivar | ATRÁS salir",
+      "fr": "OK désactiver | RETOUR quitter"
+    },
+    "about.manager": {
+      "en-US": "Wallpaper manager for DJI Goggles N3",
+      "pt-BR": "Galeria no seu DJI Goggles N3",
+      "es": "Gestor de fondos para DJI Goggles N3",
+      "fr": "Gestionnaire de fonds pour DJI Goggles N3"
+    },
+    "about.gallery_sd": {
+      "en-US": "microSD: images and thumbnails.",
+      "pt-BR": "Galeria microSD: imagens e miniaturas.",
+      "es": "microSD: imágenes y miniaturas.",
+      "fr": "microSD : images et miniatures."
+    },
+    "about.awake": {
+      "en-US": "Keep screen awake: optional QoL.",
+      "pt-BR": "Manter tela ativa: controle opcional (QoL).",
+      "es": "Mantener pantalla activa: QoL opcional.",
+      "fr": "Écran actif : QoL facultatif."
+    },
+    "about.sleep": {
+      "en-US": "Prevents inactivity sleep; bench only.",
+      "pt-BR": "Evita descanso por inatividade; apenas em bancada.",
+      "es": "Evita reposo por inactividad; solo en banco.",
+      "fr": "Évite la veille ; sur établi uniquement."
+    },
+    "about.bench": {
+      "en-US": "Bench use only, not in operation.",
+      "pt-BR": "Use somente em bancada, fora de operação.",
+      "es": "Usa solo en banco, fuera de operación.",
+      "fr": "Utilisez uniquement sur établi, hors service."
+    },
+    "about.gallery_action": {
+      "en-US": "OK gallery | BACK menu",
+      "pt-BR": "OK galeria | VOLTAR menu",
+      "es": "OK galería | ATRÁS menú",
+      "fr": "OK galerie | RETOUR menu"
+    },
+    "about.menu": {
+      "en-US": "BACK menu",
+      "pt-BR": "VOLTAR menu",
+      "es": "ATRÁS menú",
+      "fr": "RETOUR menu"
+    },
+    "language.choose": {
+      "en-US": "Select a language",
+      "pt-BR": "Selecione um idioma",
+      "es": "Selecciona un idioma",
+      "fr": "Choisissez une langue"
+    },
+    "language.controls": {
+      "en-US": "UP/DOWN choose | OK save | BACK menu",
+      "pt-BR": "CIMA/BAIXO escolher | OK salvar | VOLTAR menu",
+      "es": "ARRIBA/ABAJO elegir | OK guardar | ATRÁS menú",
+      "fr": "HAUT/BAS choisir | OK enregistrer | RETOUR menu"
+    },
+    "language.current": {
+      "en-US": "Current language",
+      "pt-BR": "Idioma atual",
+      "es": "Idioma actual",
+      "fr": "Langue actuelle"
+    },
+    "about.local": {
+      "en-US": "Your local",
+      "pt-BR": "Seu gerenciador local",
+      "es": "Tu gestor local",
+      "fr": "Votre gestionnaire local"
+    },
+    "about.confirm": {
+      "en-US": "with your confirmation.",
+      "pt-BR": "com sua confirmação.",
+      "es": "con tu confirmación.",
+      "fr": "avec votre confirmation."
+    },
+    "about.gallery_short": {
+      "en-US": "Gallery and thumbnails.",
+      "pt-BR": "Galeria e miniaturas.",
+      "es": "Galería y miniaturas.",
+      "fr": "Galerie et miniatures."
+    },
+    "about.formats": {
+      "en-US": "JPG, PNG, WebP and BMP photos",
+      "pt-BR": "Fotos JPG, PNG, WebP e BMP",
+      "es": "Fotos JPG, PNG, WebP y BMP",
+      "fr": "Photos JPG, PNG, WebP et BMP"
+    },
+    "about.limits": {
+      "en-US": "within supported limits.",
+      "pt-BR": "dentro dos limites.",
+      "es": "dentro de los límites.",
+      "fr": "dans les limites prises en charge."
+    },
+    "about.apply_short": {
+      "en-US": "Apply static wallpaper.",
+      "pt-BR": "Aplique fundo estático.",
+      "es": "Aplica fondo estático.",
+      "fr": "Appliquez un fond fixe."
+    },
+    "about.awake_short": {
+      "en-US": "Screen awake: optional QoL.",
+      "pt-BR": "Tela ativa: QoL opcional.",
+      "es": "Pantalla activa: QoL opcional.",
+      "fr": "Écran actif : QoL facultatif."
+    },
+    "about.limited": {
+      "en-US": "Limited features.",
+      "pt-BR": "Recursos limitados.",
+      "es": "Funciones limitadas.",
+      "fr": "Fonctions limitées."
+    },
+    "about.reversible": {
+      "en-US": "Reversible operation.",
+      "pt-BR": "Operação reversível.",
+      "es": "Operación reversible.",
+      "fr": "Opération réversible."
+    },
+    "about.format_static": {
+      "en-US": "JPG, PNG, WebP, BMP: static wallpaper.",
+      "pt-BR": "JPG, PNG, WebP, BMP: fundo estático.",
+      "es": "JPG, PNG, WebP, BMP: fondo estático.",
+      "fr": "JPG, PNG, WebP, BMP : fond fixe."
+    },
+    "source.dji_dcim": {
+      "en-US": "DJI Gallery: photos in DCIM.",
+      "pt-BR": "DJI Gallery: fotos de DCIM.",
+      "es": "DJI Gallery: fotos de DCIM.",
+      "fr": "DJI Gallery : photos dans DCIM."
+    },
+    "source.readonly": {
+      "en-US": "Read-only. No files will be changed.",
+      "pt-BR": "Somente leitura. Nenhum arquivo será alterado.",
+      "es": "Solo lectura. No se modificará ningún archivo.",
+      "fr": "Lecture seule. Aucun fichier ne sera modifié."
+    },
+    "source.dji_readonly": {
+      "en-US": "DCIM photos, read-only.",
+      "pt-BR": "Fotos em DCIM, somente leitura.",
+      "es": "Fotos en DCIM, solo lectura.",
+      "fr": "Photos dans DCIM, en lecture seule."
+    },
+    "source.dcim_absent": {
+      "en-US": "DCIM folder not found",
+      "pt-BR": "Pasta DCIM não encontrada",
+      "es": "Carpeta DCIM no encontrada",
+      "fr": "Dossier DCIM introuvable"
+    },
+    "gallery.compatible": {
+      "en-US": "Use compatible images only.",
+      "pt-BR": "Use somente imagens compatíveis.",
+      "es": "Usa solo imágenes compatibles.",
+      "fr": "Utilisez uniquement des images compatibles."
+    },
+    "about.sd_required": {
+      "en-US": "MicroSD required.",
+      "pt-BR": "MicroSD obrigatório.",
+      "es": "MicroSD obligatoria.",
+      "fr": "MicroSD requise."
+    },
+    "about.dji_dcim": {
+      "en-US": "DJI Gallery: DCIM photos.",
+      "pt-BR": "DJI Gallery: fotos DCIM.",
+      "es": "DJI Gallery: fotos DCIM.",
+      "fr": "DJI Gallery : photos DCIM."
+    },
+    "about.preserved": {
+      "en-US": "Original images preserved.",
+      "pt-BR": "Imagens originais preservadas.",
+      "es": "Imágenes originales conservadas.",
+      "fr": "Images originales préservées."
+    },
+    "about.slogan": {
+      "en-US": "Your wallpapers. Your goggles. Your choice.",
+      "pt-BR": "Seus fundos. Seus óculos. Sua escolha.",
+      "es": "Tus fondos. Tus gafas. Tu elección.",
+      "fr": "Vos fonds. Vos lunettes. Votre choix."
+    },
+    "about.micro": {
+      "en-US": "microSD wallpaper manager.",
+      "pt-BR": "de wallpapers microSD.",
+      "es": "de fondos microSD.",
+      "fr": "de fonds microSD."
+    },
+    "language.dir_error": {
+      "en-US": "Language storage unavailable. Reopen the app.",
+      "pt-BR": "Armazenamento de idioma indisponível. Reabra o app.",
+      "es": "Almacenamiento no disponible. Reabre la app.",
+      "fr": "Stockage de langue indisponible. Rouvrez l’application."
+    },
+    "language.invalid_pref": {
+      "en-US": "Invalid preference preserved. Language unchanged.",
+      "pt-BR": "Preferência inválida preservada. Idioma inalterado.",
+      "es": "Preferencia inválida conservada. Idioma sin cambios.",
+      "fr": "Préférence invalide conservée. Langue inchangée."
+    },
+    "language.busy": {
+      "en-US": "Settings busy. Reopen the app.",
+      "pt-BR": "Configuração ocupada. Reabra o app.",
+      "es": "Configuración ocupada. Reabre la app.",
+      "fr": "Paramètres occupés. Rouvrez l’application."
+    },
+    "language.conflict": {
+      "en-US": "Settings changed. Reopen and try again.",
+      "pt-BR": "Configuração mudou. Reabra e tente novamente.",
+      "es": "La configuración cambió. Reabre e inténtalo de nuevo.",
+      "fr": "Paramètres modifiés. Rouvrez et réessayez."
+    },
+    "language.verify_error": {
+      "en-US": "Could not verify save. Reopen the app.",
+      "pt-BR": "Não foi possível confirmar a gravação. Reabra o app.",
+      "es": "No se pudo verificar el guardado. Reabre la app.",
+      "fr": "Enregistrement non vérifié. Rouvrez l’application."
+    },
+    "hub.controls": {
+      "en-US": "UP/DOWN choose | OK open | BACK exit",
+      "pt-BR": "CIMA/BAIXO escolher | OK abrir | VOLTAR sair",
+      "es": "ARRIBA/ABAJO elegir | OK abrir | ATRÁS salir",
+      "fr": "HAUT/BAS choisir | OK ouvrir | RETOUR quitter"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+out/
+*.zip
+*.elf
+*.exe
+*.o
+*.a
+*.log
+.env

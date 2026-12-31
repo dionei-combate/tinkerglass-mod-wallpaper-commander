@@ -1,0 +1,2 @@
+# Preserve source/artifact bytes across checkouts; build inputs are versioned exactly.
+* -text
