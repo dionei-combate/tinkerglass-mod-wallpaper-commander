@@ -114,6 +114,8 @@ static int bgl_cas_picture(int dir,const struct bgl_cfg_snapshot *s,const char *
     struct stat cur;
     int found=fstatat(dir,BGL_CFG,&cur,AT_SYMLINK_NOFOLLOW)==0;
     if((found!=s->exists)||(found&&!bgl_same_revision(&cur,&s->st))||(!found&&errno!=ENOENT))return BGL_CONFLICT;
+    /* Already selected: slot rename alone wakes Background’s official watcher. Do not cause a second config event. */
+    if(s->stored==1&&!strcmp(s->picture,next))return BGL_APPLIED;
     char buf[BGL_MAX_CFG+128];size_t pos=0;
     int replaced=0;
     for(const char *p=s->raw;*p;){

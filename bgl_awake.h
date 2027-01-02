@@ -1,4 +1,4 @@
-/* Wallpaper Commander: optional QoL 0.3.0 integration. No idle-manager hooks,
+/* Wallpaper Commander: optional QoL 0.4.0 integration. No idle-manager hooks,
  * startup jobs, register writes, power calls, or unrelated QoL settings. */
 #ifndef BGL_AWAKE_H
 #define BGL_AWAKE_H

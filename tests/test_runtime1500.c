@@ -10,9 +10,9 @@
 static unsigned checks;
 #define CHECK(x) do { ++checks; if(!(x)){fprintf(stderr,"FAIL line %d: %s\n",__LINE__,#x);exit(1);} }while(0)
 static const char index_ok[] =
-"tinkerglass-index 1\nversion 0.5.0-dev-225afd69\nid 0123abcd\nsdk 1.10.0\n"
-"mod core.settings 1.9.0 core\nmod core.display 1.2.0 core\n"
-"mod wallpaper_commander 0.2.1 mod\nmod background 4.8.0 mod\nmod qol 0.3.0 mod\n";
+"tinkerglass-index 1\nversion 0.5.0-dev-75583543\nid 0123abcd\nsdk 1.11.0\n"
+"mod core.settings 1.10.0 core\nmod core.display 1.2.0 core\n"
+"mod wallpaper_commander 0.2.2 mod\nmod background 4.8.0 mod\nmod qol 0.4.0 mod\n";
 static const char schema_ok[] =
 "enum\tbackground\tpicture\ttinkerglass\tBackground\ttinkerglass|Aurora|Stars|Contours|My picture|DJI picture\n"
 "live\tbackground\tpicture\n"
@@ -28,11 +28,11 @@ static void parser_test(void){
     CHECK(wc_index_ok(index_ok,"background",BGL_BG_VERSION));
     CHECK(wc_index_ok(index_ok,"qol",BGL_QOL_VERSION));
     char b[2048];
-    const char *bad[][2]={{"tinkerglass-index","tinkerglass-flat"},{"version 0.5.0-dev-225afd69","version 0.5.0-dev-00000000"},{"sdk 1.10.0","sdk 1.9.0"},{"id 0123abcd","id 0123abcz"},{"mod wallpaper_commander 0.2.1 mod\n","mod wallpaper_commander 0.1.0 mod\n"},{"mod background 4.8.0 mod\n","mod background 4.7.0 mod\n"},{"mod core.settings 1.9.0 core\n","mod core.settings 1.8.0 core\n"},{"mod core.display 1.2.0 core\n",""},{"mod background 4.8.0 mod\n",""},{"sdk 1.10.0\n","sdk 1.10.0\nsdk 1.10.0\n"},{"mod wallpaper_commander 0.2.1 mod\n","mod wallpaper_commander 0.2.1 mod\nmod wallpaper_commander 0.2.1 mod\n"},{"tinkerglass-index 1\n","mod unknown 1.0.0 mod\ntinkerglass-index 1\n"},{"mod background 4.8.0 mod\n","mod background 4.8.0 mod\nmod background 4.8.0 mod\n"},{"mod qol 0.3.0 mod\n","mod qol 0.3.0 mod"}};
+    const char *bad[][2]={{"tinkerglass-index","tinkerglass-flat"},{"version 0.5.0-dev-75583543","version 0.5.0-dev-225afd69"},{"sdk 1.11.0","sdk 1.10.0"},{"id 0123abcd","id 0123abcz"},{"mod wallpaper_commander 0.2.2 mod\n","mod wallpaper_commander 0.2.1 mod\n"},{"mod background 4.8.0 mod\n","mod background 4.7.0 mod\n"},{"mod core.settings 1.10.0 core\n","mod core.settings 1.9.0 core\n"},{"mod core.display 1.2.0 core\n",""},{"mod background 4.8.0 mod\n",""},{"sdk 1.11.0\n","sdk 1.11.0\nsdk 1.11.0\n"},{"mod wallpaper_commander 0.2.2 mod\n","mod wallpaper_commander 0.2.2 mod\nmod wallpaper_commander 0.2.2 mod\n"},{"tinkerglass-index 1\n","mod unknown 1.0.0 mod\ntinkerglass-index 1\n"},{"mod background 4.8.0 mod\n","mod background 4.8.0 mod\nmod background 4.8.0 mod\n"},{"mod qol 0.4.0 mod\n","mod qol 0.4.0 mod"}};
     for(size_t i=0;i<sizeof bad/sizeof bad[0];++i){mut(b,bad[i][0],bad[i][1]);CHECK(!wc_index_ok(b,"background",BGL_BG_VERSION));}
-    mut(b,"mod qol 0.3.0 mod\n","");CHECK(!wc_index_ok(b,"qol",BGL_QOL_VERSION));
+    mut(b,"mod qol 0.4.0 mod\n","");CHECK(!wc_index_ok(b,"qol",BGL_QOL_VERSION));
     CHECK(wc_index_ok(b,"background",BGL_BG_VERSION)); /* optional dependency */
-    mut(b,"mod qol 0.3.0 mod","mod qol 0.2.1 mod");CHECK(!wc_index_ok(b,"qol",BGL_QOL_VERSION));
+    mut(b,"mod qol 0.4.0 mod","mod qol 0.3.0 mod");CHECK(!wc_index_ok(b,"qol",BGL_QOL_VERSION));
     for(unsigned i=0;i<2000;i++){size_t n=strlen(index_ok);memcpy(b,index_ok,n+1);b[(i*7919u)%n]=(char)(1+i%126);(void)wc_index_ok(b,"background",BGL_BG_VERSION);}
     puts("PASS 2,000 mutated index inputs (sanitizer run)");
 }

@@ -1,15 +1,14 @@
-# Release notes — 0.2.1 (alpha)
+# Release notes — Wallpaper Commander 0.2.2 (Alpha)
 
-This development line preserves the user-validated v0.1.0 release for DJI firmware 01.00.0900 without changing its tag, source or archive. This candidate exclusively targets DJI Goggles N3 firmware **01.00.1500** (internal platform zv300), Tinkerglass **0.5.0-dev-225afd69**, SDK **1.10.0**, Background **4.8.0** and optional QoL **0.3.0**. The pinned core source is 225afd69600212cc01c75268bb93a778d896824b, which merged upstream PR #358. Core display/settings are pinned at 1.2.0/1.9.0 respectively.
+**Target:** DJI Goggles N3 only, firmware 01.00.1500, TinkerGlass core 0.5.0-dev-75583543, SDK 1.11.0, Background 4.8.0; optional Quality of Life 0.4.0.
 
-## Changes
-- Replace the former flat-layout gate with the upstream versioned install index. Verify exact core, SDK, own and required mod versions, bounded complete record, index identity and schema before cross-module operations. Refuse a flat or mismatched installation rather than guessing.
-- Use the SDK versioned current directory for language persistence and exact canonical directories for guarded configuration/data operations. Preserve same mod ID and existing locale storage.
-- Retain still-image gallery, JPEG/PNG/WebP/BMP preview and bounded conversion, restore DJI background, optional manual keep-awake, six languages, and the silent About screen. No animation or movie files. No writes to SD, no firmware writes, no network connections, no automatic startup, no changes to other QoL flags.
-- Background 4.8.0 is a declared required mod. QoL remains optional. Upstream QoL's own 1500 documentation identifies keep-awake as not yet physically tested there.
-- Release metadata and About target 1500; legacy 0900 fails official compatibility verification.
+- New direct Home gallery shortcut and five native Mods page actions; no duplicate hub entry.
+- Read-only discovery of supported DJI gallery directories; no card mount changes or source-media writes.
+- Favorites, name/date sorting, all/favorites filtering, localized item and page counters, and original dimensions.
+- Explicit one-OK application after eligible preview; bounded JPEG 4:4:4 normalization of supported static images.
+- Six languages, transparent animated About with the author's identity artwork, 30 fps target and static fallback.
+- Preserves supported Background integration and optional keep-awake. No original DJI firmware changes.
 
-## Conditions
-This alpha build was tested on one physical N3 running firmware 1500 by the creator, who confirmed successful bench tests on 31 December 2026. It is NOT marketplace-trusted and is NOT a production release. Existing cross-module integrations are guarded but still outside the SDK public mod-owned path and require maintainer acceptance. Do not bypass review. Never install while flying, never enable start at power-on until validated, and do not change the original DJI firmware as part of the Wallpaper Commander installation. A firmware transition is a separate authorized hardware operation, always preceded by backup and verification of a viable return path; it is not guaranteed reversible.
+The generic release contains **no personal wallpaper images**. Versions [0.1.0 firmware 0900](https://github.com/dionei-combate/tinkerglass-mod-wallpaper-commander/releases/tag/v0.1.0) and [0.2.1 firmware 1500](https://github.com/dionei-combate/tinkerglass-mod-wallpaper-commander/releases/tag/v0.2.1) remain unchanged.
 
-Physical gate checklist: verify exact firmware/core/dependencies, all six locale choices persistence, no-card/SD insertion behavior, static gallery and preview, all four media formats, apply/replace/restore, any prior custom background preservation, manually toggled stay-awake and its restoration, clean exit and restart, healthy components, no residual duplicate ID, and safe removal. Physically validated 0.1.0 alpha remains retrievable on GitHub. The creator reported all requested functional tests working and authorized release. TinkerGlass confirmed the seven mods running after installation. Further independent testing and maintainer review remain necessary. The privately tested ZIP SHA-256 was f43b0d06de98f88fb6798ae8fb81ad07663782ca6d242b96047c3b1583731eb0; the public build is produced by the pinned release workflow from the same executable sources, with updated public-facing description and documentation.
+Official strict compatibility checks and host regression tests passed; owner bench installation on the stated core was confirmed. See [QA-0.2.2.md](QA-0.2.2.md) for scope/limitations. This is independent experimental software, not approved by the official TinkerGlass catalogue or DJI. Use on the bench, not in flight.

@@ -1,0 +1,7 @@
+#define _GNU_SOURCE 1
+#include "bgl_static_transaction.c"
+#include "bgl_gallery_transaction.c"
+#define C(x) do{if(!(x)){fprintf(stderr,"FAIL %d: %s\n",__LINE__,#x);return 1;}checks++;}while(0)
+int main(int argc,char**argv){if(argc!=3)return 2;unsigned checks=0;int root=open(argv[1],O_RDONLY|O_DIRECTORY);C(root>=0);C(!mkdirat(root,"config",0700)&&!mkdirat(root,"bg",0700)&&!mkdirat(root,"own",0700));int cfg=openat(root,"config",O_RDONLY|O_DIRECTORY),bg=openat(root,"bg",O_RDONLY|O_DIRECTORY),own=openat(root,"own",O_RDONLY|O_DIRECTORY);C(cfg>=0&&bg>=0&&own>=0);uint8_t*b=malloc(BGL_MAX_DEMO);C(b);struct stat config_id={0};
+ for(int i=0;i<20;i++){char p[1024];C(snprintf(p,sizeof p,"%s/%02d.jpg",argv[2],i)>0);FILE*f=fopen(p,"rb");C(f);size_t n=fread(b,1,BGL_MAX_DEMO,f);C(n>24&&feof(f)&&!ferror(f));fclose(f);C(bgl_jpeg_safe(b,n));uint8_t sha[32];bgl_digest(b,n,sha);C(bgl_apply_gallery_tx(cfg,bg,own,b,n,sha)==BGL_APPLIED);C(!bgl_file_equals(bg,BGL_SLOT,b,n,NULL));struct stat cur;C(!fstatat(cfg,BGL_CFG,&cur,AT_SYMLINK_NOFOLLOW));if(i)C(bgl_same_revision(&cur,&config_id));else config_id=cur;}
+ int copies=0;C(bgl_gallery_scan(own,NULL,&copies)==0&&copies==20);C(bgl_restore_dji_tx(cfg)==BGL_APPLIED);struct bgl_cfg_snapshot s;C(!bgl_snapshot_cfg(cfg,&s)&&!strcmp(s.picture,"DJI picture"));free(b);close(own);close(bg);close(cfg);close(root);printf("PASS %u checks: all 20 distinct wallpapers applied in succession; no redundant config writes; restore.\n",checks);return 0;}

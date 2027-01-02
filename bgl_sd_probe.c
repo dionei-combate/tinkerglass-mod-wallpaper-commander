@@ -11,8 +11,8 @@
 #include <unistd.h>
 #include "bgl_mount_gate.c"
 enum bgl_sd_state { BGL_SD_UNKNOWN, BGL_SD_ABSENT, BGL_SD_UNAVAILABLE, BGL_SD_READY,
-                    BGL_SD_FOLDER_MISSING, BGL_SD_EMPTY, BGL_SD_HAS_ITEMS };
-struct bgl_sd_probe { enum bgl_sd_state state;unsigned major,minor; };
+                    BGL_SD_FOLDER_MISSING, BGL_SD_EMPTY, BGL_SD_HAS_ITEMS, BGL_SD_PRESENT_UNMOUNTED };
+struct bgl_sd_probe { enum bgl_sd_state state;unsigned major,minor;const char*reason; };
 static int read_attr(int base,const char *name,char *buf,size_t cap) {
     if(!buf||cap<2){errno=EINVAL;return -1;}
     int fd=openat(base,name,O_RDONLY|O_CLOEXEC);
@@ -48,7 +48,7 @@ static int is_mmc_part(const char *n,const char *parent) {
  * Real modem/storage state belongs to this process, not a USB host. For fixture test only, these
  * arguments can designate an isolated fake sysfs tree and text; the production wrapper uses fixed paths. */
 struct bgl_sd_probe bgl_probe_from(int sysfd,FILE *mounts) {
-    struct bgl_sd_probe r={BGL_SD_UNKNOWN,0,0};
+    struct bgl_sd_probe r={BGL_SD_UNKNOWN,0,0,"cannot read SD sysfs"};
     char parent[64]="",attr[160],type[32],text[64];
     int scan=openat(sysfd,".",O_RDONLY|O_DIRECTORY|O_CLOEXEC);
     if(scan<0)return r;
@@ -65,14 +65,14 @@ struct bgl_sd_probe bgl_probe_from(int sysfd,FILE *mounts) {
         if(!strcmp(type,"SD")){++sd;snprintf(parent,sizeof parent,"%s",entry->d_name);}
     }
     closedir(d);
-    if(incomplete||sd>1)return r;
-    if(sd==0){r.state=BGL_SD_ABSENT;return r;}
-    r.state=BGL_SD_UNAVAILABLE;
+    if(incomplete||sd>1){r.reason=incomplete?"incomplete SD sysfs identity":"multiple SD parents";return r;}
+    if(sd==0){r.state=BGL_SD_ABSENT;r.reason="no SD parent";return r;}
+    r.state=BGL_SD_UNAVAILABLE;r.reason="cannot read this process mountinfo";
     if(!mounts)return r;
     scan=openat(sysfd,".",O_RDONLY|O_DIRECTORY|O_CLOEXEC);
     if(scan<0)return r;
     d=fdopendir(scan);if(!d){close(scan);return r;}
-    count=0;unsigned matches=0;incomplete=0;
+    count=0;unsigned matches=0,unproven=0;incomplete=0;const char*detail=NULL;
     for(;;) {
         errno=0;entry=readdir(d);
         if(!entry){if(errno)incomplete=1;break;}
@@ -85,14 +85,14 @@ struct bgl_sd_probe bgl_probe_from(int sysfd,FILE *mounts) {
             incomplete=1;continue;
         }
         if(fseek(mounts,0,SEEK_SET)<0){incomplete=1;break;}
-        if(bgl_mount_check(mounts,a,b)==BGL_MOUNT_OK){matches++;r.major=a;r.minor=b;}
+        int gate=bgl_mount_check(mounts,a,b);if(gate==BGL_MOUNT_OK){matches++;r.major=a;r.minor=b;}else if(gate==BGL_MOUNT_UNPROVEN){unproven++;if(!detail||strcmp(bgl_mount_reason,"mount major/minor differs from SD"))detail=bgl_mount_reason;}
     }
     closedir(d);
-    if(incomplete||matches!=1){r.major=r.minor=0;return r;}
-    r.state=BGL_SD_READY;return r; /* metadata evidence only; caller must open and recheck root. */
+    if(incomplete||matches!=1){if(!incomplete&&!matches&&!unproven){r.state=BGL_SD_PRESENT_UNMOUNTED;r.reason="SD identified; no safe external mount in this namespace";}else r.reason=incomplete?"incomplete SD partition identity":matches>1?"multiple matching partitions":detail?detail:"unproven removable mount";r.major=r.minor=0;return r;}
+    r.state=BGL_SD_READY;r.reason="verified external SD mount";return r; /* metadata evidence only; caller must open and recheck root. */
 }
 struct bgl_sd_probe bgl_probe_card(void) {
-    struct bgl_sd_probe r={BGL_SD_UNKNOWN,0,0};
+    struct bgl_sd_probe r={BGL_SD_UNKNOWN,0,0,"cannot read SD sysfs"};
     int s=open("/sys/class/block",O_RDONLY|O_DIRECTORY|O_CLOEXEC);
     if(s<0)return r;
     FILE *m=fopen("/proc/self/mountinfo","re");

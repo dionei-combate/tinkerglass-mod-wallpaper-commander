@@ -6,11 +6,11 @@
 #define WC_RUNTIME_1500_H
 #include "tg_contract.h"
 #include "tgc.h"
-#define BGL_CORE "0.5.0-dev-225afd69"
+#define BGL_CORE "0.5.0-dev-75583543"
 #define BGL_BG_VERSION "4.8.0"
-#define BGL_QOL_VERSION "0.3.0"
+#define BGL_QOL_VERSION "0.4.0"
 #define BGL_MOD_ID "wallpaper_commander"
-#define BGL_CURRENT_VER "0.2.1"
+#define BGL_CURRENT_VER "0.2.2"
 #define WC_INDEX_MAX (256u*1024u)
 static int wc_index_ok(const char *s,const char *dependency,const char *dep_version){
     char dep_line[96],dep_prefix[80];
@@ -27,12 +27,12 @@ static int wc_index_ok(const char *s,const char *dependency,const char *dep_vers
         if(lines==1&&!LINE("tinkerglass-index 1"))return 0;
         if(PREFIX("tinkerglass-")) {if(!LINE("tinkerglass-index 1")||lines!=1)return 0;header++;}
         if(PREFIX("version ")){if(!LINE("version " BGL_CORE)&&!LINE("version v" BGL_CORE))return 0;core++;}
-        if(PREFIX("sdk ")){if(!LINE("sdk 1.10.0"))return 0;sdk++;}
+        if(PREFIX("sdk ")){if(!LINE("sdk 1.11.0"))return 0;sdk++;}
         if(PREFIX("id ")){if(n!=11)return 0;for(size_t k=3;k<n;k++)if(!((p[k]>='0'&&p[k]<='9')||(p[k]>='a'&&p[k]<='f')))return 0;ident++;}
         if(PREFIX("mod " BGL_MOD_ID " ")){if(!LINE("mod " BGL_MOD_ID " " BGL_CURRENT_VER " mod"))return 0;own++;}
         if(n>=(size_t)b&&!memcmp(p,dep_prefix,(size_t)b)){if(n!=(size_t)a||memcmp(p,dep_line,n))return 0;dep++;}
         if(PREFIX("mod core.display ")){if(!LINE("mod core.display 1.2.0 core"))return 0;display++;}
-        if(PREFIX("mod core.settings ")){if(!LINE("mod core.settings 1.9.0 core"))return 0;settings++;}
+        if(PREFIX("mod core.settings ")){if(!LINE("mod core.settings 1.10.0 core"))return 0;settings++;}
 #undef PREFIX
 #undef LINE
         p=e+1;

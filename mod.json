@@ -1,16 +1,16 @@
 {
   "schema": 3,
-  "sdk": "1.10.0",
+  "sdk": "1.11.0",
   "id": "wallpaper_commander",
   "name": "Wallpaper Commander",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "summary": "Your goggles, your wallpaper: manage DJI Gallery photos directly on your Goggles N3.",
   "license": "AGPL-3.0-or-later",
   "platforms": {
     "zv300": "1.0.1500"
   },
   "requires": {
-    "core.settings": "1.9.0",
+    "core.settings": "1.10.0",
     "core.display": "1.2.0",
     "background": "4.8.0"
   },
@@ -149,15 +149,64 @@
       "kind": "app",
       "priority": 300,
       "label": "Wallpaper Commander",
-      "page_label": "Wallpaper Commander",
+      "page_label": "Galeria",
+      "args": [
+        "--gallery"
+      ],
+      "icon": "assets/wallpaper-commander-icon.rgba"
+    },
+    {
+      "run": "wallpaper_commander",
+      "kind": "app",
+      "priority": 310,
+      "label": "Restore DJI wallpaper",
+      "page_label": "Restaurar fundo DJI",
+      "args": [
+        "--restore-dji"
+      ],
+      "icon": "assets/wallpaper-commander-icon.rgba"
+    },
+    {
+      "run": "wallpaper_commander",
+      "kind": "app",
+      "priority": 320,
+      "label": "Keep screen awake",
+      "page_label": "Manter tela ativa",
+      "args": [
+        "--awake"
+      ],
+      "icon": "assets/wallpaper-commander-icon.rgba"
+    },
+    {
+      "run": "wallpaper_commander",
+      "kind": "app",
+      "priority": 330,
+      "label": "Language",
+      "page_label": "Idioma",
+      "args": [
+        "--language"
+      ],
+      "icon": "assets/wallpaper-commander-icon.rgba"
+    },
+    {
+      "run": "wallpaper_commander",
+      "kind": "app",
+      "priority": 340,
+      "label": "About",
+      "page_label": "Sobre",
+      "args": [
+        "--about"
+      ],
       "icon": "assets/wallpaper-commander-icon.rgba"
     }
   ],
   "capabilities": [
-    "Read-only microSD DJI Gallery: browse JPEG/PNG/WebP/BMP still photos in DCIM and exact 100-999MEDIA child folders; never writes to the SD or deletes original media.",
+    "Read-only microSD DJI Gallery: browse JPEG/PNG/WebP/BMP in DCIM and exact two- or three-digit DJI MEDIA folders at card root or under DCIM; never writes to SD or deletes media.",
+    "Content-based favorites stored only in this mod’s data, with name/date sorting, all/favorites filter and original-resolution/compatibility indicators. Optional privately supplied installed collection, never copied to microSD.",
     "Apply a compatible static wallpaper only after confirmation and restore DJI wallpaper. Guarded cross-mod integration with compatible Background; not a catalogue approval.",
-    "Optional manual keep-screen-awake control through compatible QoL 0.3.0, without power commands or changing unrelated settings.",
-    "Six-language internal menu and locally stored preference; silent cinematic About. No internet access, firmware writes or auto-start."
+    "Optional manual keep-screen-awake control through compatible QoL 0.4.0, without power commands or changing unrelated settings.",
+    "Six-language internal menu and locally stored preference; concise About with one short silent orbit and static fallback. No internet access, firmware writes or auto-start.",
+    "Automatic bounded static picture normalization to 1920x1080 baseline 4:4:4 JPEG, preserving source media; supported orientation applied before scaling."
   ],
   "assets": [
     "LICENSE",
@@ -172,10 +221,13 @@
     "assets/title.tgf",
     "assets/mono.tgf",
     "assets/wallpaper-commander-icon.rgba",
-    "LICENSE-NOTO-CJK-OFL.txt"
+    "LICENSE-NOTO-CJK-OFL.txt",
+    "assets/about-orbit-0.wcf",
+    "assets/about-orbit-1.wcf",
+    "assets/about-orbit-2.wcf"
   ],
   "author": "Dionei de Oliveira (Combate FPV)",
-  "description": "Wallpaper Commander is an independent on-device static wallpaper manager for DJI Goggles N3, designed for the TinkerGlass community. Browse still photographs on microSD through the standard DJI Gallery, navigate thumbnails and preview JPEG, PNG, WebP and BMP images, then apply a wallpaper after confirmation. Restore the original DJI background at any time. Optionally keep the display awake through compatible Quality of Life. Original media is read-only; no internet access or telemetry by this mod. Six languages: English (US, default), Portuguese (Brazil), Spanish, French, German and Simplified Chinese, with a locally saved preference and a cinematic About presentation. Version 0.2.1 targets DJI Goggles N3 firmware 01.00.1500, TinkerGlass 0.5.0-dev-225afd69 and SDK 1.10.0, with Background 4.8.0 and optional QoL 0.3.0. The creator confirmed supervised bench tests on one physical N3; independent compatibility and catalogue acceptance are not guaranteed. Alpha community mod, not affiliated with or endorsed by DJI; do not use during flight. Developed by Dionei de Oliveira (Combate FPV).",
+  "description": "Wallpaper Commander is an independent on-device static wallpaper manager for DJI Goggles N3, designed for the TinkerGlass community. Open Gallery directly from the TinkerGlass Home shortcut, or choose Gallery, Restore, Keep Awake, Language and About on the official Mods > Wallpaper Commander page. Browse still photographs on microSD through DCIM and exact two- or three-digit DJI MEDIA folders, navigate thumbnails and preview JPEG, PNG, WebP and BMP images, then apply with one explicit OK after an eligible preview is shown. Mark content-based favorites, sort by name or newest date, filter favorites, and inspect original resolution and compatibility before applying. An optional locally packaged collection can be browsed separately; no personal images are distributed by this generic build. Restore the original DJI background at any time. Optionally keep the display awake through compatible Quality of Life. Original media is read-only; no internet access or telemetry by this mod. Six languages: English (US, default), Portuguese (Brazil), Spanish, French, German and Simplified Chinese, with a locally saved preference and an entirely transparent About screen (no opaque panel) with the original owner-provided single-drone silent orbital animation, sampled at 30fps with faster JPEG color and exact 8-bit alpha, then holding its final static frame. Version 0.2.2 targets DJI Goggles N3 firmware 01.00.1500, TinkerGlass 0.5.0-dev-75583543 and SDK 1.11.0, with Background 4.8.0 and optional QoL 0.4.0. This alpha release was built and tested for the stated compatibility profile, including a supervised owner bench installation. No catalogue approval or universal compatibility is claimed. Alpha community mod, not affiliated with or endorsed by DJI; do not use during flight. Developed by Dionei de Oliveira (Combate FPV).",
   "authors": [
     {
       "name": "Dionei de Oliveira (Combate FPV)"
@@ -187,11 +239,20 @@
     "issues": "https://github.com/dionei-combate/tinkerglass-mod-wallpaper-commander/issues"
   },
   "images": [
-    "screenshots/01-menu-en.png",
     "screenshots/02-gallery.png",
     "screenshots/03-language.png",
-    "screenshots/04-menu-pt.png",
     "screenshots/05-restore.png",
-    "screenshots/06-about.png"
-  ]
+    "screenshots/06-about.png",
+    "screenshots/07-options.png",
+    "screenshots/08-preview.png",
+    "screenshots/09-incompatible.png",
+    "screenshots/10-about-orbit.png"
+  ],
+  "home": {
+    "glyph": "picture",
+    "idle": "Wallpapers",
+    "hint": "Open Gallery",
+    "card": true,
+    "order": 500
+  }
 }

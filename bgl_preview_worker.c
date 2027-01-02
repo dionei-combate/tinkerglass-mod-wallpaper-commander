@@ -17,14 +17,20 @@
 #include <unistd.h>
 #include "wuffs-review/bgl_image_preview.c"
 #include "bgl_jpeg_safe.h"
-#define BGL_PREVIEW_META 33u
+#define BGL_PREVIEW_META 43u
+#define BGL_META_W 33u
+#define BGL_META_H 37u
+#define BGL_META_STATE 41u
+#define BGL_META_DECODED 42u
+enum bgl_meta_state {BGL_META_INVALID=0,BGL_META_PREVIEW_ONLY=1,BGL_META_READY=2,BGL_META_CONVERTIBLE=3,BGL_META_METADATA=4,BGL_META_SIZE=5,BGL_META_NORMALIZED=6};
 #define WC_CONVERT_HEADER 36u
 #ifdef WC_CONVERSION_ENABLED
 #include "wc_static_conversion.h"
 #endif
 
 #define BGL_JOB_TIMEOUT_MS 4000
-#define BGL_JOB_READ_BUDGET (192u*1024u)
+#define BGL_CONVERT_TIMEOUT_MS 8000
+#define BGL_JOB_READ_BUDGET (512u*1024u)
 #define BGL_JOB_INPUT_FD 3
 #define BGL_JOB_OUTPUT_FD 4
 #define BGL_JOB_RSS_KIB (64u*1024u)
@@ -58,6 +64,23 @@ static int bgl_close_inherited(void) {
     }
     closedir(dir);return 0;
 }
+static void bgl_meta_u32(uint8_t*p,uint32_t v){for(unsigned i=0;i<4;i++)p[i]=(uint8_t)(v>>(i*8));}
+static void bgl_store_meta(uint8_t*meta,const uint8_t*digest,const struct metrics*m,int state,int decoded,int eligible){
+    meta[0]=(uint8_t)eligible;memcpy(meta+1,digest,32);bgl_meta_u32(meta+BGL_META_W,m->w);bgl_meta_u32(meta+BGL_META_H,m->h);
+    meta[BGL_META_STATE]=(uint8_t)state;meta[BGL_META_DECODED]=(uint8_t)decoded;
+}
+static int bgl_meta_dimensions_bad(const struct metrics*m,enum type kind){
+#ifdef WC_CONVERSION_ENABLED
+ if(kind==JPEG_STATIC)return m->w>WC_JPEG_MAX_DIM||m->h>WC_JPEG_MAX_DIM||(uint64_t)m->w*m->h>WC_JPEG_MAX_PIXELS;
+#endif
+ return m->w>BGL_SOURCE_MAX_DIM||m->h>BGL_SOURCE_MAX_DIM||(uint64_t)m->w*m->h>BGL_SOURCE_MAX_PIXELS;
+}
+static int bgl_worker_send(const uint8_t *p,size_t n){
+    for(size_t off=0;off<n;){ssize_t z=write(BGL_JOB_OUTPUT_FD,p+off,n-off);if(z<0&&errno==EINTR)continue;if(z<=0)return 69;off+=(size_t)z;}return 0;
+}
+static int bgl_worker_reject(uint32_t *out,size_t outbytes,const uint8_t*digest,const struct metrics*m,int state){
+    memset(out,0,outbytes);bgl_store_meta((uint8_t*)out+outbytes,digest,m,state,0,0);return bgl_worker_send((const uint8_t*)out,outbytes+BGL_PREVIEW_META);
+}
 static int bgl_worker_main(const char *mode,const char *expected_parent) {
     if(!mode||!expected_parent)return 64;
     char *end=NULL;long parent=strtol(expected_parent,&end,10);
@@ -67,8 +90,6 @@ static int bgl_worker_main(const char *mode,const char *expected_parent) {
     /* Scudo reserves a very large virtual address range; RLIMIT_AS is not a
        usable physical-memory cap. The decoder enforces allocation sizes and
        the parent checks resident memory periodically. */
-    struct rlimit cpu={2,3},core={0,0},fsize={0,0};
-    if(setrlimit(RLIMIT_CPU,&cpu)||setrlimit(RLIMIT_CORE,&core)||setrlimit(RLIMIT_FSIZE,&fsize))return 66;
     unsigned w,h;
     int conversion=0;
 #ifdef WC_CONVERSION_ENABLED
@@ -76,6 +97,8 @@ static int bgl_worker_main(const char *mode,const char *expected_parent) {
 #endif
     if(!strcmp(mode,"thumb")){w=BGL_THUMB_W;h=BGL_THUMB_H;}
     else if(!strcmp(mode,"large")){w=BGL_PREVIEW_W;h=BGL_PREVIEW_H;}else return 64;
+    struct rlimit cpu={conversion?4:2,conversion?5:3},core={0,0},fsize={0,0};
+    if(setrlimit(RLIMIT_CPU,&cpu)||setrlimit(RLIMIT_CORE,&core)||setrlimit(RLIMIT_FSIZE,&fsize))return 66;
     struct stat before,after,outst;
     int flags=fcntl(BGL_JOB_INPUT_FD,F_GETFL);
     if(flags<0||(flags&O_ACCMODE)!=O_RDONLY||fstat(BGL_JOB_OUTPUT_FD,&outst)||!S_ISFIFO(outst.st_mode))return 67;
@@ -96,57 +119,32 @@ static int bgl_worker_main(const char *mode,const char *expected_parent) {
         off+=(size_t)got;
     }
     if(fstat(BGL_JOB_INPUT_FD,&after)||!bgl_stat_eq(&before,&after))goto done;
-    struct metrics m;
+    struct metrics m={0};uint8_t source_hash[32];bgl_digest(bytes,n,source_hash);
+    enum type kind=detect(bytes,n);if(kind==INVALID){rc=bgl_worker_reject(out,outbytes,source_hash,&m,BGL_META_INVALID);goto done;}
 #ifdef WC_CONVERSION_ENABLED
-    if(conversion){
-        enum type kind=detect(bytes,n);
-        if(kind!=PNG_STATIC&&kind!=WEBP_STATIC&&kind!=BMP_STATIC)goto done;
-        if(!wc_metadata_supported(bytes,n,kind)){rc=71;goto done;}
-        uint8_t source_hash[32];bgl_digest(bytes,n,source_hash);
-        uint32_t *frame=malloc((size_t)OW*OH*4);
-        if(!frame){rc=68;goto done;}
-        int dr=bgl_image_preview(bytes,n,frame,OW,OH,&m);
-        free(bytes);bytes=NULL;
-        if(dr){free(frame);goto done;}
-        uint8_t *jpeg=malloc(OUTCAP);
-        if(!jpeg){free(frame);rc=68;goto done;}
-        size_t jpeg_n=0;
-        int er=wc_encode(frame,jpeg,OUTCAP,92,&jpeg_n);
-        if(er)er=wc_encode(frame,jpeg,OUTCAP,85,&jpeg_n);
-        free(frame);
-        if(er||!bgl_jpeg_safe(jpeg,jpeg_n)||bgl_image_preview(jpeg,jpeg_n,out,w,h,&m)||m.w!=OW||m.h!=OH){free(jpeg);goto done;}
-        uint8_t *meta=(uint8_t*)out+outbytes;
-        meta[0]=1;memcpy(meta+1,source_hash,32);
-        uint8_t hdr[WC_CONVERT_HEADER];
-        for(unsigned i=0;i<4;i++)hdr[i]=(uint8_t)(jpeg_n>>(i*8));
-        bgl_digest(jpeg,jpeg_n,hdr+4);
-        size_t lengths[3]={outbytes+BGL_PREVIEW_META,sizeof hdr,jpeg_n};
-        const uint8_t *parts[3]={(const uint8_t*)out,hdr,jpeg};
-        rc=0;
-        for(unsigned i=0;i<3&&!rc;i++)for(off=0;off<lengths[i];){
-            ssize_t z=write(BGL_JOB_OUTPUT_FD,parts[i]+off,lengths[i]-off);
-            if(z<0&&errno==EINTR)continue;
-            if(z<=0){rc=69;break;}
-            off+=(size_t)z;
-        }
-        free(jpeg);goto done;
+    int orient=wc_metadata_orientation(bytes,n,kind);if(!orient){bgl_image_dimensions(bytes,n,&m);rc=bgl_worker_reject(out,outbytes,source_hash,&m,BGL_META_METADATA);goto done;}
+    int direct=kind==JPEG_STATIC&&orient==1&&bgl_jpeg_safe(bytes,n);
+    if(conversion&&!direct){
+        uint32_t *frame=malloc((size_t)OW*OH*4);if(!frame){rc=68;goto done;}
+        int dr=wc_decode_source(bytes,n,frame,OW,OH,&m,kind,orient);free(bytes);bytes=NULL;
+        if(dr){free(frame);rc=bgl_worker_reject(out,outbytes,source_hash,&m,bgl_meta_dimensions_bad(&m,kind)?BGL_META_SIZE:BGL_META_INVALID);goto done;}
+        struct metrics original=m;uint8_t *jpeg=malloc(OUTCAP);if(!jpeg){free(frame);rc=68;goto done;}
+        size_t jpeg_n=0;int er=wc_encode(frame,jpeg,OUTCAP,92,&jpeg_n);if(er)er=wc_encode(frame,jpeg,OUTCAP,85,&jpeg_n);free(frame);
+        if(er||!bgl_jpeg_safe(jpeg,jpeg_n)||bgl_image_preview(jpeg,jpeg_n,out,w,h,&m)||m.w!=OW||m.h!=OH){free(jpeg);rc=bgl_worker_reject(out,outbytes,source_hash,&original,BGL_META_PREVIEW_ONLY);goto done;}
+        bgl_store_meta((uint8_t*)out+outbytes,source_hash,&original,BGL_META_NORMALIZED,1,1);
+        uint8_t hdr[WC_CONVERT_HEADER];bgl_meta_u32(hdr,(uint32_t)jpeg_n);bgl_digest(jpeg,jpeg_n,hdr+4);
+        rc=bgl_worker_send((const uint8_t*)out,outbytes+BGL_PREVIEW_META);if(!rc)rc=bgl_worker_send(hdr,sizeof hdr);if(!rc)rc=bgl_worker_send(jpeg,jpeg_n);free(jpeg);goto done;
     }
+    int decode=wc_decode_source(bytes,n,out,w,h,&m,kind,orient);
 #else
-    (void)conversion;
+    (void)conversion;int decode=bgl_image_preview(bytes,n,out,w,h,&m);
 #endif
-    int decode=bgl_image_preview(bytes,n,out,w,h,&m);
-    if(decode){rc=69;goto done;}
-    uint8_t *meta=(uint8_t*)out+outbytes;
-    meta[0]=(uint8_t)(m.w==1920&&m.h==1080&&bgl_jpeg_safe(bytes,n));
-    bgl_digest(bytes,n,meta+1);
-    outbytes+=BGL_PREVIEW_META;
-    for(off=0;off<outbytes;){
-        ssize_t wrote=write(BGL_JOB_OUTPUT_FD,(uint8_t*)out+off,outbytes-off);
-        if(wrote<0&&errno==EINTR)continue;
-        if(wrote<=0)goto done;
-        off+=(size_t)wrote;
-    }
-    rc=0;
+    if(decode){rc=bgl_worker_reject(out,outbytes,source_hash,&m,bgl_meta_dimensions_bad(&m,kind)?BGL_META_SIZE:BGL_META_INVALID);goto done;}
+    int eligible=(m.w==1920&&m.h==1080&&bgl_jpeg_safe(bytes,n));int state=eligible?BGL_META_READY:BGL_META_PREVIEW_ONLY;
+#ifdef WC_CONVERSION_ENABLED
+    if(!eligible)state=BGL_META_CONVERTIBLE;
+#endif
+    bgl_store_meta((uint8_t*)out+outbytes,source_hash,&m,state,1,eligible);rc=bgl_worker_send((const uint8_t*)out,outbytes+BGL_PREVIEW_META);
 done:
     free(bytes);free(out);return rc;
 }
@@ -166,8 +164,8 @@ static int bgl_job_start_ex(struct bgl_job *j,int inputfd,int large,int conversi
     int64_t now=bgl_now_ms();if(now<0)return -1;
     unsigned w=large?BGL_PREVIEW_W:BGL_THUMB_W,h=large?BGL_PREVIEW_H:BGL_THUMB_H;
     size_t bytes=(size_t)w*h*4;
-    size_t prefix=bytes+BGL_PREVIEW_META+(conversion?WC_CONVERT_HEADER:0);
-    size_t capacity=prefix+(conversion?4u*1024u*1024u:0);
+    size_t prefix=bytes+BGL_PREVIEW_META;
+    size_t capacity=prefix+(conversion?WC_CONVERT_HEADER+4u*1024u*1024u:0);
     uint32_t *out=malloc(capacity);if(!out)return -1;
     int pp[2]={-1,-1},fi=-1,fo=-1,rc=-1;
     posix_spawn_file_actions_t a;int actions=0;pid_t pid=0;
@@ -185,7 +183,7 @@ static int bgl_job_start_ex(struct bgl_job *j,int inputfd,int large,int conversi
     char *argv[]={(char*)self,(char*)"--preview-worker",(char*)(conversion?"convert":large?"large":"thumb"),parent,NULL};
     char *env[]={(char*)"TG_LAUNCHED_BY=menu",NULL};
     if(posix_spawn(&pid,self,&a,NULL,argv,env))goto done;
-    *j=(struct bgl_job){.pid=pid,.pipefd=pp[0],.inputfd=inputfd,.w=w,.h=h,.need=prefix,.capacity=capacity,.pixel_bytes=bytes,.pixels=out,.deadline=now+BGL_JOB_TIMEOUT_MS,.conversion=conversion};
+    *j=(struct bgl_job){.pid=pid,.pipefd=pp[0],.inputfd=inputfd,.w=w,.h=h,.need=prefix,.capacity=capacity,.pixel_bytes=bytes,.pixels=out,.deadline=now+(conversion?BGL_CONVERT_TIMEOUT_MS:BGL_JOB_TIMEOUT_MS),.conversion=conversion};
     pp[0]=-1;out=NULL;rc=0;
 done:
     if(actions)posix_spawn_file_actions_destroy(&a);
@@ -227,10 +225,15 @@ static int bgl_job_poll(struct bgl_job *j) {
     size_t budget=BGL_JOB_READ_BUDGET;
     while(!j->cancelled&&!j->eof&&budget){
         if(j->conversion==1&&j->have==j->need){
+            const uint8_t*meta=(const uint8_t*)j->pixels+j->pixel_bytes;
+            if(meta[0]==1&&meta[BGL_META_STATE]==BGL_META_NORMALIZED&&meta[BGL_META_DECODED]==1){j->need+=WC_CONVERT_HEADER;j->conversion=2;}
+            else j->conversion=0;
+        }
+        if(j->conversion==2&&j->have==j->need){
             const uint8_t*hdr=(const uint8_t*)j->pixels+j->pixel_bytes+BGL_PREVIEW_META;
             uint32_t len=bgl_job_le32(hdr);
             if(len<24||len>4u*1024u*1024u||len>j->capacity-j->need){bgl_job_cancel(j);break;}
-            j->need+=len;j->conversion=2;
+            j->need+=len;j->conversion=3;
         }
         uint8_t extra;
         size_t remain=j->need-j->have;
@@ -256,5 +259,5 @@ static int bgl_job_poll(struct bgl_job *j) {
     }
     if(!j->eof)return 0;
     j->pid=0;
-    return j->have==j->need&&j->conversion!=1?1:-1;
+    return j->have==j->need&&j->conversion!=1&&j->conversion!=2?1:-1;
 }

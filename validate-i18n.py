@@ -1,4 +1,4 @@
-"""Generate/check four-language catalog offline. No network/device. Run --write only after source changes."""
+"""Generate/check six-language catalog offline. No network/device. Run --write only after source changes."""
 import json,re,struct,sys
 from pathlib import Path
 p=Path(__file__).resolve().parent
@@ -13,8 +13,8 @@ def lit(s):return json.dumps(s,ensure_ascii=False)
 header='/* Generated from wc_i18n_catalog.json; do not edit directly. */\nstatic const struct wc_phrase wc_phrases[]={\n'+''.join('{'+lit(k)+',{'+','.join(lit(row[l]) for l in L)+'}},\n' for k,row in phrases.items())+'};\n'
 if '--write' in sys.argv:(p/'wc_i18n_catalog.h').write_text(header,encoding='utf-8')
 assert (p/'wc_i18n_catalog.h').read_text(encoding='utf-8')==header,'run --write after edits'
-files=['bgl_first_readonly_review.c','bgl_awake.c','bgl_static_action.c','bgl_about.h','wc_language.c','wc_hub.c']
-allow={'COMBATE FPV | %s','Dionei Santos de Oliveira | %s','Wallpaper Commander','DJI Gallery','COMBATE FPV','Dionei Santos de Oliveira','COMBATE FPV | Brasil','DJI Goggles N3 01.00.1500','Dionei Santos de Oliveira | COMBATE FPV | Brasil','COMBATE FPV | Brazil','Dionei Santos de Oliveira | COMBATE FPV | Brazil','English (United States)','Português do Brasil','Español','Français'}
+files=['bgl_first_readonly_review.c','bgl_awake.c','bgl_static_action.c','bgl_about.h','wc_language.c','wc_hub.c','wc_native_ui.h']
+allow={'COMBATE FPV | %s','Dionei de Oliveira | %s','Wallpaper Commander','DJI Gallery','COMBATE FPV','Dionei de Oliveira','Core 75583543 | SDK 1.11.0','COMBATE FPV | Brasil','DJI Goggles N3 01.00.1500','Dionei de Oliveira | COMBATE FPV | Brasil','COMBATE FPV | Brazil','Dionei de Oliveira | COMBATE FPV | Brazil','English (United States)','Português do Brasil','Español','Français','SD probe state %d: %s (device %u:%u)','SD verified but mount open/revalidation failed: errno %d (%s)','SD opened verified mount %s'}
 for f in files:
  text=(p/f).read_text(encoding='utf-8')
  for k in re.findall(r'wc_tr\("([^"]+)"\)',text):assert k in phrases,(f,k)

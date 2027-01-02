@@ -1,6 +1,6 @@
 # Rebuild and review
 
-Use a checkout of https://github.com/tinkerglass-org/tinkerglass at the exact commit `225afd69600212cc01c75268bb93a778d896824b`, Node.js 24, pnpm 12.23.0 (core lockfile), and Android NDK r27d. Follow the SDK's build prerequisites. From the core checkout:
+Use a checkout of https://github.com/tinkerglass-org/tinkerglass at the exact commit `75583543e84d915525330f832f05e60b9a829684`, Node.js 24, pnpm 12.23.0 (core lockfile), and Android NDK r27d. Follow the SDK's build prerequisites. From the core checkout:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -9,7 +9,7 @@ pnpm tg dev pack --platform zv300 --dir=/path/to/mod
 pnpm tg dev check --json --strict --target=n3 --firmware=01.00.1500 --release=out/tinkerglass-mod-zv300.zip
 ```
 
-No device is needed for any build step. The mod sources, manifest, generated TGF atlases and original title mask are in this repository. The reusable release workflow is pinned to the same commit. The creator has confirmed supervised physical bench validation and authorized the 0.2.1 release. Publish through the pinned release workflow; the private QA artifact remains preserved. ZIP container metadata can vary; compare per-file SHA-256 and size in release.json. Do not treat a successful checker as catalogue approval, electrical safety certification or universal compatibility.
+No device is needed for any build step. The mod sources, manifest, generated TGF atlases and original title mask are in this repository. The reusable release workflow is pinned to the same commit. The 0.2.2 generic alpha release uses the pinned core/SDK and excludes all personal wallpaper assets. Preserve the 0.2.1 artifact and legacy 0.1.0 release. The native code and generated assets are included; no device is needed. ZIP container metadata can vary; compare per-file SHA-256 and size in release.json. Do not treat a successful checker as catalogue approval, electrical safety certification or universal compatibility.
 
 To verify generated assets without a device:
 

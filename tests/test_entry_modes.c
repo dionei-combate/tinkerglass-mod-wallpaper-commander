@@ -1,0 +1,4 @@
+#include "wc_hub.h"
+#include <assert.h>
+#include <stdio.h>
+int main(void){char* p[]={"wallpaper_commander",NULL,NULL,NULL,NULL};const char *args[]={"--gallery","--restore-dji","--awake","--language","--about"};enum wc_entry_mode modes[]={WC_ENTRY_GALLERY,WC_ENTRY_RESTORE,WC_ENTRY_AWAKE,WC_ENTRY_LANGUAGE,WC_ENTRY_ABOUT};assert(wc_entry_mode_for(1,p)==WC_ENTRY_HUB);for(unsigned i=0;i<5;i++){p[1]=(char*)args[i];assert(wc_entry_mode_for(2,p)==modes[i]);assert(wc_entry_mode_for(3,p)==WC_ENTRY_INVALID);assert(wc_entry_mode_for(4,p)==WC_ENTRY_INVALID);}p[1]="--preview-worker";assert(wc_entry_mode_for(4,p)==WC_ENTRY_WORKER);assert(wc_entry_mode_for(2,p)==WC_ENTRY_INVALID);p[1]="--unknown";assert(wc_entry_mode_for(2,p)==WC_ENTRY_INVALID);p[1]=NULL;assert(wc_entry_mode_for(2,p)==WC_ENTRY_INVALID);puts("PASS five native app entry routes, exact argv shape, worker and legacy fallback, invalid requests rejected");return 0;}

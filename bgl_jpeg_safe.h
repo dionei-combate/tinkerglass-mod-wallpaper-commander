@@ -1,4 +1,4 @@
-/* Restrict application to conventional single-scan 8-bit JPEG baseline 1920x1080.
+/* Restrict application to conventional single-scan 8-bit JPEG baseline 1920x1080, all components 4:4:4.
  * Full Wuffs decode is independently required before any digest is accepted. */
 #ifndef BGL_JPEG_SAFE_H
 #define BGL_JPEG_SAFE_H
@@ -22,7 +22,7 @@ static inline int bgl_jpeg_safe(const uint8_t *p,size_t n){
         const uint8_t *q=p+pos+2;size_t k=z-2;pos+=z;
         if(m==0xc0){
             if(sof++||k!=15||q[0]!=8||q[1]!=4||q[2]!=56||q[3]!=7||q[4]!=128||q[5]!=3)return 0;
-            for(unsigned i=0;i<3;i++){ids[i]=q[6+3*i];if(ids[i]!=(uint8_t)(i+1)||q[7+3*i]==0||q[8+3*i]>3)return 0;}
+            for(unsigned i=0;i<3;i++){ids[i]=q[6+3*i];if(ids[i]!=(uint8_t)(i+1)||q[7+3*i]!=0x11||q[8+3*i]>3)return 0;}
         }else if(m==0xda){
             if(sof!=1||k!=10||q[0]!=3||q[1]!=ids[0]||q[3]!=ids[1]||q[5]!=ids[2]||q[7]!=0||q[8]!=63||q[9]!=0)return 0;
             while(pos<n){

@@ -371,12 +371,12 @@
       "zh-CN": "法律声明"
     },
     "about.independent": {
-      "en-US": "Free and independent software, no warranty.",
-      "pt-BR": "Software livre e independente, sem garantia.",
-      "es": "Software libre e independiente, sin garantía.",
-      "fr": "Logiciel libre et indépendant, sans garantie.",
-      "de-DE": "Freie, unabhängige Software ohne Gewähr.",
-      "zh-CN": "自由、独立的软件，不提供担保。"
+      "en-US": "Free and independent software.",
+      "pt-BR": "Software livre e independente.",
+      "es": "Software libre e independiente.",
+      "fr": "Logiciel libre et indépendant.",
+      "de-DE": "Freie, unabhängige Software.",
+      "zh-CN": "自由、独立的软件。"
     },
     "about.dji": {
       "en-US": "Not affiliated with, authorized or endorsed by DJI.",
@@ -491,12 +491,12 @@
       "zh-CN": "使用完毕后请关闭飞行眼镜。"
     },
     "awake.qol": {
-      "en-US": "Install compatible QoL 0.3.0.",
-      "pt-BR": "Instale QoL 0.3.0 compatível.",
-      "es": "Instala QoL 0.3.0 compatible.",
-      "fr": "Installez QoL 0.3.0 compatible.",
-      "de-DE": "Kompatibles QoL 0.3.0 installieren.",
-      "zh-CN": "请安装兼容的 QoL 0.3.0。"
+      "en-US": "Install compatible QoL 0.4.0.",
+      "pt-BR": "Instale QoL 0.4.0 compatível.",
+      "es": "Instala QoL 0.4.0 compatible.",
+      "fr": "Installez QoL 0.4.0 compatible.",
+      "de-DE": "Kompatibles QoL 0.4.0 installieren.",
+      "zh-CN": "请安装兼容的 QoL 0.4.0。"
     },
     "awake.saved": {
       "en-US": "Change saved.",
@@ -579,12 +579,12 @@
       "zh-CN": "文件无效或不受支持。"
     },
     "gallery.page": {
-      "en-US": "%zu items | %zu of %zu%s",
-      "pt-BR": "%zu itens | %zu de %zu%s",
-      "es": "%zu elementos | %zu de %zu%s",
-      "fr": "%zu éléments | %zu sur %zu%s",
-      "de-DE": "%zu Bilder | %zu von %zu%s",
-      "zh-CN": "%zu 张图片 | 第 %zu/%zu 页%s"
+      "en-US": "Page %zu of %zu%s",
+      "pt-BR": "Página %zu de %zu%s",
+      "es": "Página %zu de %zu%s",
+      "fr": "Page %zu sur %zu%s",
+      "de-DE": "Seite %zu von %zu%s",
+      "zh-CN": "第 %zu/%zu 页%s"
     },
     "gallery.partial": {
       "en-US": " (partial)",
@@ -683,12 +683,12 @@
       "zh-CN": "确认键 图库 | 返回键 菜单"
     },
     "about.menu": {
-      "en-US": "BACK menu",
-      "pt-BR": "VOLTAR menu",
-      "es": "ATRÁS menú",
-      "fr": "RETOUR menu",
-      "de-DE": "ZURÜCK Menü",
-      "zh-CN": "返回 菜单"
+      "en-US": "BACK close",
+      "pt-BR": "VOLTAR fechar",
+      "es": "ATRÁS cerrar",
+      "fr": "RETOUR fermer",
+      "de-DE": "ZURÜCK schließen",
+      "zh-CN": "返回键 关闭"
     },
     "language.choose": {
       "en-US": "Select a language",
@@ -795,12 +795,12 @@
       "zh-CN": "JPG、PNG、WebP、BMP：静态壁纸。"
     },
     "source.dji_dcim": {
-      "en-US": "DJI Gallery: photos in DCIM.",
-      "pt-BR": "DJI Gallery: fotos de DCIM.",
-      "es": "DJI Gallery: fotos de DCIM.",
-      "fr": "DJI Gallery : photos dans DCIM.",
-      "de-DE": "DJI-Galerie: Fotos unter DCIM.",
-      "zh-CN": "DJI 图库：DCIM 中的照片。"
+      "en-US": "DJI Gallery: DCIM / MEDIA.",
+      "pt-BR": "Galeria DJI: DCIM / MEDIA.",
+      "es": "Galería DJI: DCIM / MEDIA.",
+      "fr": "Galerie DJI : DCIM / MEDIA.",
+      "de-DE": "DJI-Galerie: DCIM / MEDIA.",
+      "zh-CN": "DJI 图库：DCIM / MEDIA。"
     },
     "source.readonly": {
       "en-US": "Read-only. No files will be changed.",
@@ -811,20 +811,20 @@
       "zh-CN": "只读，不会更改任何文件。"
     },
     "source.dji_readonly": {
-      "en-US": "DCIM photos, read-only.",
-      "pt-BR": "Fotos em DCIM, somente leitura.",
-      "es": "Fotos en DCIM, solo lectura.",
-      "fr": "Photos dans DCIM, en lecture seule.",
-      "de-DE": "DCIM-Fotos, nur lesend.",
-      "zh-CN": "DCIM 照片，仅限读取。"
+      "en-US": "DJI photos, read-only.",
+      "pt-BR": "Fotos DJI, somente leitura.",
+      "es": "Fotos DJI, solo lectura.",
+      "fr": "Photos DJI, en lecture seule.",
+      "de-DE": "DJI-Fotos, nur lesend.",
+      "zh-CN": "DJI 照片，仅限读取。"
     },
     "source.dcim_absent": {
-      "en-US": "DCIM folder not found",
-      "pt-BR": "Pasta DCIM não encontrada",
-      "es": "Carpeta DCIM no encontrada",
-      "fr": "Dossier DCIM introuvable",
-      "de-DE": "DCIM-Ordner nicht gefunden",
-      "zh-CN": "未找到 DCIM 文件夹"
+      "en-US": "DJI MEDIA folder not found",
+      "pt-BR": "Pasta MEDIA DJI não encontrada",
+      "es": "Carpeta MEDIA DJI no encontrada",
+      "fr": "Dossier MEDIA DJI introuvable",
+      "de-DE": "DJI MEDIA-Ordner nicht gefunden",
+      "zh-CN": "未找到 DJI MEDIA 文件夹"
     },
     "gallery.compatible": {
       "en-US": "Use compatible images only.",
@@ -945,6 +945,246 @@
       "fr": "Brasil",
       "de-DE": "Brasilien",
       "zh-CN": "巴西"
+    },
+    "gallery.options": {
+      "en-US": "Options",
+      "pt-BR": "Opções",
+      "es": "Opciones",
+      "fr": "Options",
+      "de-DE": "Optionen",
+      "zh-CN": "选项"
+    },
+    "gallery.options_hint": {
+      "en-US": "UP (top row): options",
+      "pt-BR": "CIMA (primeira linha): opções",
+      "es": "ARRIBA (primera fila): opciones",
+      "fr": "HAUT (première ligne) : options",
+      "de-DE": "HOCH (erste Zeile): Optionen",
+      "zh-CN": "上键（首行）：选项"
+    },
+    "gallery.source": {
+      "en-US": "Source",
+      "pt-BR": "Origem",
+      "es": "Origen",
+      "fr": "Source",
+      "de-DE": "Quelle",
+      "zh-CN": "来源"
+    },
+    "gallery.source.sd": {
+      "en-US": "DJI microSD",
+      "pt-BR": "microSD DJI",
+      "es": "microSD DJI",
+      "fr": "microSD DJI",
+      "de-DE": "DJI microSD",
+      "zh-CN": "DJI microSD"
+    },
+    "gallery.source.collection": {
+      "en-US": "Included collection",
+      "pt-BR": "Coleção incluída",
+      "es": "Colección incluida",
+      "fr": "Collection incluse",
+      "de-DE": "Enthaltene Sammlung",
+      "zh-CN": "内置精选"
+    },
+    "gallery.collection.empty": {
+      "en-US": "Included collection unavailable.",
+      "pt-BR": "Coleção incluída indisponível.",
+      "es": "Colección incluida no disponible.",
+      "fr": "Collection incluse indisponible.",
+      "de-DE": "Enthaltene Sammlung nicht verfügbar.",
+      "zh-CN": "内置精选不可用。"
+    },
+    "gallery.sort": {
+      "en-US": "Sort",
+      "pt-BR": "Ordenação",
+      "es": "Ordenación",
+      "fr": "Tri",
+      "de-DE": "Sortierung",
+      "zh-CN": "排序"
+    },
+    "gallery.sort.name": {
+      "en-US": "Name (A-Z)",
+      "pt-BR": "Nome (A-Z)",
+      "es": "Nombre (A-Z)",
+      "fr": "Nom (A-Z)",
+      "de-DE": "Name (A-Z)",
+      "zh-CN": "名称 (A-Z)"
+    },
+    "gallery.sort.date": {
+      "en-US": "Date (newest)",
+      "pt-BR": "Data (mais recentes)",
+      "es": "Fecha (más recientes)",
+      "fr": "Date (plus récents)",
+      "de-DE": "Datum (neueste)",
+      "zh-CN": "日期（最新）"
+    },
+    "gallery.filter": {
+      "en-US": "Show",
+      "pt-BR": "Exibir",
+      "es": "Mostrar",
+      "fr": "Afficher",
+      "de-DE": "Anzeigen",
+      "zh-CN": "显示"
+    },
+    "gallery.filter.all": {
+      "en-US": "All photos",
+      "pt-BR": "Todas as fotos",
+      "es": "Todas las fotos",
+      "fr": "Toutes les photos",
+      "de-DE": "Alle Fotos",
+      "zh-CN": "所有照片"
+    },
+    "gallery.filter.fav": {
+      "en-US": "Favorites",
+      "pt-BR": "Favoritos",
+      "es": "Favoritos",
+      "fr": "Favoris",
+      "de-DE": "Favoriten",
+      "zh-CN": "收藏"
+    },
+    "gallery.fav.empty": {
+      "en-US": "No favorites in this source.",
+      "pt-BR": "Sem favoritos nesta origem.",
+      "es": "Sin favoritos en este origen.",
+      "fr": "Aucun favori dans cette source.",
+      "de-DE": "Keine Favoriten in dieser Quelle.",
+      "zh-CN": "此来源暂无收藏。"
+    },
+    "gallery.fav.marker": {
+      "en-US": "Fav.",
+      "pt-BR": "Favorito",
+      "es": "Favorito",
+      "fr": "Favori",
+      "de-DE": "Favorit",
+      "zh-CN": "收藏"
+    },
+    "gallery.fav.check": {
+      "en-US": "Checking...",
+      "pt-BR": "Verificando...",
+      "es": "Verificando...",
+      "fr": "Vérification...",
+      "de-DE": "Prüfung...",
+      "zh-CN": "正在确认…"
+    },
+    "gallery.fav.add": {
+      "en-US": "RIGHT favorite",
+      "pt-BR": "DIREITA favoritar",
+      "es": "DERECHA favorito",
+      "fr": "DROITE favori",
+      "de-DE": "RECHTS favorisieren",
+      "zh-CN": "右键 收藏"
+    },
+    "gallery.fav.remove": {
+      "en-US": "RIGHT unfavorite",
+      "pt-BR": "DIREITA desfavoritar",
+      "es": "DERECHA quitar favorito",
+      "fr": "DROITE retirer favori",
+      "de-DE": "RECHTS Favorit entfernen",
+      "zh-CN": "右键 取消收藏"
+    },
+    "gallery.fav.saved": {
+      "en-US": "Favorite saved.",
+      "pt-BR": "Favorito salvo.",
+      "es": "Favorito guardado.",
+      "fr": "Favori enregistré.",
+      "de-DE": "Favorit gespeichert.",
+      "zh-CN": "已收藏。"
+    },
+    "gallery.fav.removed": {
+      "en-US": "Favorite removed.",
+      "pt-BR": "Favorito removido.",
+      "es": "Favorito eliminado.",
+      "fr": "Favori retiré.",
+      "de-DE": "Favorit entfernt.",
+      "zh-CN": "已取消收藏。"
+    },
+    "gallery.fav.failed": {
+      "en-US": "Favorites unavailable.",
+      "pt-BR": "Favoritos indisponíveis.",
+      "es": "Favoritos no disponibles.",
+      "fr": "Favoris indisponibles.",
+      "de-DE": "Favoriten nicht verfügbar.",
+      "zh-CN": "收藏不可用。"
+    },
+    "gallery.compat.ready": {
+      "en-US": "Compatible",
+      "pt-BR": "Compatível",
+      "es": "Compatible",
+      "fr": "Compatible",
+      "de-DE": "Kompatibel",
+      "zh-CN": "兼容"
+    },
+    "gallery.compat.convert": {
+      "en-US": "Can convert",
+      "pt-BR": "Pode converter",
+      "es": "Convertible",
+      "fr": "Convertible",
+      "de-DE": "Konvertierbar",
+      "zh-CN": "可转换"
+    },
+    "gallery.compat.size": {
+      "en-US": "Size incompatible",
+      "pt-BR": "Tamanho incompatível",
+      "es": "Tamaño incompatible",
+      "fr": "Taille incompatible",
+      "de-DE": "Größe inkompatibel",
+      "zh-CN": "尺寸不兼容"
+    },
+    "gallery.compat.no": {
+      "en-US": "Incompatible",
+      "pt-BR": "Incompatível",
+      "es": "Incompatible",
+      "fr": "Incompatible",
+      "de-DE": "Inkompatibel",
+      "zh-CN": "不兼容"
+    },
+    "gallery.option.controls": {
+      "en-US": "UP/DOWN choose | OK change | BACK gallery",
+      "pt-BR": "CIMA/BAIXO escolher | OK alterar | VOLTAR galeria",
+      "es": "ARRIBA/ABAJO elegir | OK cambiar | ATRÁS galería",
+      "fr": "HAUT/BAS choisir | OK changer | RETOUR galerie",
+      "de-DE": "HOCH/RUNTER wählen | OK ändern | ZURÜCK Galerie",
+      "zh-CN": "上下键 选择 | 确认键 更改 | 返回键 图库"
+    },
+    "gallery.compat.adjusted": {
+      "en-US": "Adjusted",
+      "pt-BR": "Convertida",
+      "es": "Convertida",
+      "fr": "Convertie",
+      "de-DE": "Konvertiert",
+      "zh-CN": "已转换"
+    },
+    "gallery.sd.unmounted": {
+      "en-US": "Card detected, temporarily unavailable.",
+      "pt-BR": "Cartão detectado, temporariamente indisponível.",
+      "es": "Tarjeta detectada, no disponible por ahora.",
+      "fr": "Carte détectée, temporairement indisponible.",
+      "de-DE": "Karte erkannt, vorübergehend nicht verfügbar.",
+      "zh-CN": "卡已连接，暂不可用。"
+    },
+    "gallery.sd.usb": {
+      "en-US": "Disconnect USB, wait and reopen the gallery.",
+      "pt-BR": "Desconecte o USB, aguarde e reabra a galeria.",
+      "es": "Desconecta el USB, espera y vuelve a abrir.",
+      "fr": "Débranchez le USB, attendez et rouvrez la galerie.",
+      "de-DE": "USB trennen, warten und Galerie erneut öffnen.",
+      "zh-CN": "请关闭 USB 连接，稍候重新打开。"
+    },
+    "gallery.sd.collection": {
+      "en-US": "Included collection is available in Options.",
+      "pt-BR": "Coleção incluída disponível em Opções.",
+      "es": "Colección incluida disponible en Opciones.",
+      "fr": "Collection incluse disponible dans les options.",
+      "de-DE": "Sammlung in den Optionen verfügbar.",
+      "zh-CN": "内置精选可在选项中打开。"
+    },
+    "gallery.item": {
+      "en-US": "Item %zu of %zu",
+      "pt-BR": "Item %zu de %zu",
+      "es": "Elemento %zu de %zu",
+      "fr": "Élément %zu sur %zu",
+      "de-DE": "Bild %zu von %zu",
+      "zh-CN": "图片 %zu/%zu"
     }
   }
 }

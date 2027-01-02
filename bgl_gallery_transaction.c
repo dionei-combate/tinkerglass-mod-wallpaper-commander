@@ -1,5 +1,5 @@
 /* Host/unit-testable gallery transaction. Never modifies SD. Each owned
- * image has a permanent private hardlink; at most eight gallery copies.
+ * image has a permanent private hardlink; at most thirty-two gallery copies.
  * An interrupted/contended exchange leaves all content reachable and blocks
  * further exchanges until manually reviewed. Restore DJI remains available. */
 #include <dirent.h>
@@ -7,7 +7,7 @@
 #include "bgl_jpeg_safe.h"
 #define BGL_GALLERY_PREFIX "bgl-gallery-"
 #define BGL_GALLERY_STAGE ".bgl-gallery-swap"
-#define BGL_GALLERY_MAX 8
+#define BGL_GALLERY_MAX 32
 #define BGL_GALLERY_PATH 88
 #ifdef BGL_TX_TEST
 static int bgl_test_exchange_fail;

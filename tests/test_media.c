@@ -17,7 +17,7 @@ int main(int argc,char**argv){
    free(src);
  }
  for(int i=5;i<=7;i++){src=load(argv[i],&n);CHECK(bgl_image_preview(src,n,thumb,BGL_THUMB_W,BGL_THUMB_H,&m)!=0);free(src);}
- src=load(argv[8],&n);CHECK(detect(src,n)==PNG_STATIC);CHECK(!wc_metadata_supported(src,n,PNG_STATIC));free(src);
+ src=load(argv[8],&n);CHECK(detect(src,n)==PNG_STATIC);CHECK(wc_metadata_supported(src,n,PNG_STATIC));CHECK(wc_metadata_orientation(src,n,PNG_STATIC)==6);free(src);
  CHECK(wc_encode(pix,jpeg,16,92,&jn)!=0); /* encoder cap */
  free(pix);free(thumb);free(jpeg);
  printf("PASS %d media checks: JPEG preview, PNG/WebP/BMP conversion, malformed/animated/large and metadata rejection.\n",checks);return 0;
